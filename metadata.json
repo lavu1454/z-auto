@@ -1,0 +1,6 @@
+{
+  "name": "Z Auto — Workshop MVP",
+  "description": "Standalone automotive workshop management MVP demonstrating Collective Repair Intelligence and Digital Repair Proof.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

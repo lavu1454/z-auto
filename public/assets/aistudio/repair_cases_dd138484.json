@@ -1,0 +1,2445 @@
+{
+  "metadata": {
+    "schemaVersion": 1,
+    "datasetName": "Synthetic Multi-Branch Repair History",
+    "tenantId": "tenant-demo",
+    "synthetic": true,
+    "recordCount": 76,
+    "eligibleCount": 68,
+    "warning": "All records are invented, explicitly synthetic learning fixtures. QC_PASSED is an illustrative state only, not actual verification. No real customers, manufacturer specifications, or diagnostic advice. Embeddings must be computed at runtime. Branch IDs map to the demo tenant."
+  },
+  "cases": [
+    {
+      "id": "CASE-208",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "i20",
+        "year": 2020,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "AC cooling insufficient; cabin stays warm",
+      "dtc": [],
+      "symptomTags": [
+        "ac cooling",
+        "warm cabin"
+      ],
+      "testsPerformed": [
+        "Leak inspection and system performance assessment"
+      ],
+      "rootCause": "Refrigerant leak confirmed by qualified inspection",
+      "repairSummary": "Recorded leak rectification and AC performance verification",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-06-01T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "CASE-174",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "i20",
+        "year": 2020,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "AC blows warm during slow traffic",
+      "dtc": [],
+      "symptomTags": [
+        "ac cooling",
+        "intermittent cooling"
+      ],
+      "testsPerformed": [
+        "Electrical and AC performance assessment"
+      ],
+      "rootCause": "Condenser fan fault confirmed during inspection",
+      "repairSummary": "Recorded fan repair and post-repair verification",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-06-03T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "CASE-093",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "i20",
+        "year": 2020,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "AC airflow weak even at high blower setting",
+      "dtc": [],
+      "symptomTags": [
+        "ac cooling",
+        "weak airflow"
+      ],
+      "testsPerformed": [
+        "Cabin airflow and ventilation inspection"
+      ],
+      "rootCause": "Airflow restriction confirmed",
+      "repairSummary": "Recorded airflow restriction rectification and functional check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-06-05T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-004",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "i20",
+        "year": 2020,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Engine starts slowly after overnight parking",
+      "dtc": [],
+      "symptomTags": [
+        "starting",
+        "battery"
+      ],
+      "testsPerformed": [
+        "Battery and charging system assessment"
+      ],
+      "rootCause": "Battery condition below workshop-approved criteria",
+      "repairSummary": "Recorded battery replacement and charging check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-06-07T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-005",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "i20",
+        "year": 2020,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Squeal heard during braking",
+      "dtc": [],
+      "symptomTags": [
+        "braking",
+        "noise"
+      ],
+      "testsPerformed": [
+        "Brake inspection and measurement review"
+      ],
+      "rootCause": "Brake component wear confirmed by qualified inspection",
+      "repairSummary": "Recorded approved brake service and qualified QC inspection",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-06-09T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-006",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "i20",
+        "year": 2020,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Vehicle pulls to one side while driving",
+      "dtc": [],
+      "symptomTags": [
+        "steering",
+        "alignment"
+      ],
+      "testsPerformed": [
+        "Tyre inspection and alignment assessment"
+      ],
+      "rootCause": "Alignment deviation identified on equipment report",
+      "repairSummary": "Recorded alignment service and equipment report review",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-06-11T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-007",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "i20",
+        "year": 2020,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Engine oil service reminder displayed",
+      "dtc": [],
+      "symptomTags": [
+        "maintenance",
+        "oil service"
+      ],
+      "testsPerformed": [
+        "Service history and material verification"
+      ],
+      "rootCause": "Scheduled maintenance due",
+      "repairSummary": "Recorded approved oil and filter service",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-06-13T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-008",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "i20",
+        "year": 2020,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Engine warning lamp remains illuminated",
+      "dtc": [],
+      "symptomTags": [
+        "warning lamp",
+        "engine"
+      ],
+      "testsPerformed": [
+        "Diagnostic scan and qualified electrical inspection"
+      ],
+      "rootCause": "Electrical connector fault identified during investigation",
+      "repairSummary": "Recorded connector repair and diagnostic follow-up",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-06-15T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-009",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "i20",
+        "year": 2020,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Cabin blower operates intermittently",
+      "dtc": [],
+      "symptomTags": [
+        "blower",
+        "intermittent airflow"
+      ],
+      "testsPerformed": [
+        "Ventilation and electrical assessment"
+      ],
+      "rootCause": "Not eligible as verified repair knowledge; investigation or QC incomplete",
+      "repairSummary": "Prior work documented; repeat complaint requires investigation",
+      "qualityStatus": "UNDER_REVIEW",
+      "repeatComplaint": true,
+      "completedAt": "2026-06-17T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": false,
+      "embeddingMetadata": null,
+      "indexStatus": "EXCLUDED"
+    },
+    {
+      "id": "SYN-010",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "i20",
+        "year": 2020,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Vibration noted at road speed",
+      "dtc": [],
+      "symptomTags": [
+        "vibration",
+        "wheel"
+      ],
+      "testsPerformed": [
+        "Wheel and tyre assessment"
+      ],
+      "rootCause": "Wheel imbalance confirmed by workshop equipment",
+      "repairSummary": "Recorded wheel service and post-repair review",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-06-19T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-011",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "i20",
+        "year": 2020,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Coolant warning reported by customer",
+      "dtc": [],
+      "symptomTags": [
+        "cooling",
+        "warning"
+      ],
+      "testsPerformed": [
+        "Cooling system condition assessment"
+      ],
+      "rootCause": "Cooling system leak confirmed during inspection",
+      "repairSummary": "Recorded leak repair and qualified verification",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-06-21T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-012",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "i20",
+        "year": 2020,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Headlamp operates intermittently",
+      "dtc": [],
+      "symptomTags": [
+        "lighting",
+        "electrical"
+      ],
+      "testsPerformed": [
+        "Electrical and lamp inspection"
+      ],
+      "rootCause": "Lighting circuit connection fault confirmed",
+      "repairSummary": "Recorded connection repair and functional check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-06-23T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-013",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "year": 2021,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "AC cooling insufficient; cabin stays warm",
+      "dtc": [],
+      "symptomTags": [
+        "ac cooling",
+        "warm cabin"
+      ],
+      "testsPerformed": [
+        "Leak inspection and system performance assessment"
+      ],
+      "rootCause": "Refrigerant leak confirmed by qualified inspection",
+      "repairSummary": "Recorded leak rectification and AC performance verification",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-06-25T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-014",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "year": 2021,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "AC blows warm during slow traffic",
+      "dtc": [],
+      "symptomTags": [
+        "ac cooling",
+        "intermittent cooling"
+      ],
+      "testsPerformed": [
+        "Electrical and AC performance assessment"
+      ],
+      "rootCause": "Not eligible as verified repair knowledge; investigation or QC incomplete",
+      "repairSummary": "Repair attempt documented; final QC did not pass",
+      "qualityStatus": "QC_FAILED",
+      "repeatComplaint": false,
+      "completedAt": "2026-06-27T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": false,
+      "embeddingMetadata": null,
+      "indexStatus": "EXCLUDED"
+    },
+    {
+      "id": "SYN-015",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "year": 2021,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "AC airflow weak even at high blower setting",
+      "dtc": [],
+      "symptomTags": [
+        "ac cooling",
+        "weak airflow"
+      ],
+      "testsPerformed": [
+        "Cabin airflow and ventilation inspection"
+      ],
+      "rootCause": "Airflow restriction confirmed",
+      "repairSummary": "Recorded airflow restriction rectification and functional check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-06-29T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-016",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "year": 2021,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Engine starts slowly after overnight parking",
+      "dtc": [],
+      "symptomTags": [
+        "starting",
+        "battery"
+      ],
+      "testsPerformed": [
+        "Battery and charging system assessment"
+      ],
+      "rootCause": "Battery condition below workshop-approved criteria",
+      "repairSummary": "Recorded battery replacement and charging check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-07-01T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-017",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "year": 2021,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Squeal heard during braking",
+      "dtc": [],
+      "symptomTags": [
+        "braking",
+        "noise"
+      ],
+      "testsPerformed": [
+        "Brake inspection and measurement review"
+      ],
+      "rootCause": "Brake component wear confirmed by qualified inspection",
+      "repairSummary": "Recorded approved brake service and qualified QC inspection",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-07-03T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-018",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "year": 2021,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Vehicle pulls to one side while driving",
+      "dtc": [],
+      "symptomTags": [
+        "steering",
+        "alignment"
+      ],
+      "testsPerformed": [
+        "Tyre inspection and alignment assessment"
+      ],
+      "rootCause": "Alignment deviation identified on equipment report",
+      "repairSummary": "Recorded alignment service and equipment report review",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-07-05T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-019",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "year": 2021,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Engine oil service reminder displayed",
+      "dtc": [],
+      "symptomTags": [
+        "maintenance",
+        "oil service"
+      ],
+      "testsPerformed": [
+        "Service history and material verification"
+      ],
+      "rootCause": "Scheduled maintenance due",
+      "repairSummary": "Recorded approved oil and filter service",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-07-07T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-020",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "year": 2021,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Engine warning lamp remains illuminated",
+      "dtc": [],
+      "symptomTags": [
+        "warning lamp",
+        "engine"
+      ],
+      "testsPerformed": [
+        "Diagnostic scan and qualified electrical inspection"
+      ],
+      "rootCause": "Electrical connector fault identified during investigation",
+      "repairSummary": "Recorded connector repair and diagnostic follow-up",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-07-09T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-021",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "year": 2021,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Cabin blower operates intermittently",
+      "dtc": [],
+      "symptomTags": [
+        "blower",
+        "intermittent airflow"
+      ],
+      "testsPerformed": [
+        "Ventilation and electrical assessment"
+      ],
+      "rootCause": "Blower electrical fault confirmed",
+      "repairSummary": "Recorded blower circuit repair and functional check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-07-11T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-022",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "year": 2021,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Vibration noted at road speed",
+      "dtc": [],
+      "symptomTags": [
+        "vibration",
+        "wheel"
+      ],
+      "testsPerformed": [
+        "Wheel and tyre assessment"
+      ],
+      "rootCause": "Wheel imbalance confirmed by workshop equipment",
+      "repairSummary": "Recorded wheel service and post-repair review",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-07-13T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-023",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "year": 2021,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Coolant warning reported by customer",
+      "dtc": [],
+      "symptomTags": [
+        "cooling",
+        "warning"
+      ],
+      "testsPerformed": [
+        "Cooling system condition assessment"
+      ],
+      "rootCause": "Cooling system leak confirmed during inspection",
+      "repairSummary": "Recorded leak repair and qualified verification",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-07-15T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-024",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "year": 2021,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Headlamp operates intermittently",
+      "dtc": [],
+      "symptomTags": [
+        "lighting",
+        "electrical"
+      ],
+      "testsPerformed": [
+        "Electrical and lamp inspection"
+      ],
+      "rootCause": "Lighting circuit connection fault confirmed",
+      "repairSummary": "Recorded connection repair and functional check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-07-17T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-025",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Tata",
+        "model": "Nexon",
+        "year": 2022,
+        "engineVariant": "1.2L Turbo Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "AC cooling insufficient; cabin stays warm",
+      "dtc": [],
+      "symptomTags": [
+        "ac cooling",
+        "warm cabin"
+      ],
+      "testsPerformed": [
+        "Leak inspection and system performance assessment"
+      ],
+      "rootCause": "Refrigerant leak confirmed by qualified inspection",
+      "repairSummary": "Recorded leak rectification and AC performance verification",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-07-19T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-026",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Tata",
+        "model": "Nexon",
+        "year": 2022,
+        "engineVariant": "1.2L Turbo Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "AC blows warm during slow traffic",
+      "dtc": [],
+      "symptomTags": [
+        "ac cooling",
+        "intermittent cooling"
+      ],
+      "testsPerformed": [
+        "Electrical and AC performance assessment"
+      ],
+      "rootCause": "Condenser fan fault confirmed during inspection",
+      "repairSummary": "Recorded fan repair and post-repair verification",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-07-21T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-027",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Tata",
+        "model": "Nexon",
+        "year": 2022,
+        "engineVariant": "1.2L Turbo Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "AC airflow weak even at high blower setting",
+      "dtc": [],
+      "symptomTags": [
+        "ac cooling",
+        "weak airflow"
+      ],
+      "testsPerformed": [
+        "Cabin airflow and ventilation inspection"
+      ],
+      "rootCause": "Airflow restriction confirmed",
+      "repairSummary": "Recorded airflow restriction rectification and functional check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-07-23T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-028",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Tata",
+        "model": "Nexon",
+        "year": 2022,
+        "engineVariant": "1.2L Turbo Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Engine starts slowly after overnight parking",
+      "dtc": [],
+      "symptomTags": [
+        "starting",
+        "battery"
+      ],
+      "testsPerformed": [
+        "Battery and charging system assessment"
+      ],
+      "rootCause": "Battery condition below workshop-approved criteria",
+      "repairSummary": "Recorded battery replacement and charging check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-07-25T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-029",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Tata",
+        "model": "Nexon",
+        "year": 2022,
+        "engineVariant": "1.2L Turbo Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Squeal heard during braking",
+      "dtc": [],
+      "symptomTags": [
+        "braking",
+        "noise"
+      ],
+      "testsPerformed": [
+        "Brake inspection and measurement review"
+      ],
+      "rootCause": "Not eligible as verified repair knowledge; investigation or QC incomplete",
+      "repairSummary": "Prior work documented; repeat complaint requires investigation",
+      "qualityStatus": "UNDER_REVIEW",
+      "repeatComplaint": true,
+      "completedAt": "2026-07-27T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": false,
+      "embeddingMetadata": null,
+      "indexStatus": "EXCLUDED"
+    },
+    {
+      "id": "SYN-030",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Tata",
+        "model": "Nexon",
+        "year": 2022,
+        "engineVariant": "1.2L Turbo Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Vehicle pulls to one side while driving",
+      "dtc": [],
+      "symptomTags": [
+        "steering",
+        "alignment"
+      ],
+      "testsPerformed": [
+        "Tyre inspection and alignment assessment"
+      ],
+      "rootCause": "Alignment deviation identified on equipment report",
+      "repairSummary": "Recorded alignment service and equipment report review",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-07-29T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-031",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Tata",
+        "model": "Nexon",
+        "year": 2022,
+        "engineVariant": "1.2L Turbo Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Engine oil service reminder displayed",
+      "dtc": [],
+      "symptomTags": [
+        "maintenance",
+        "oil service"
+      ],
+      "testsPerformed": [
+        "Service history and material verification"
+      ],
+      "rootCause": "Scheduled maintenance due",
+      "repairSummary": "Recorded approved oil and filter service",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-07-31T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-032",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Tata",
+        "model": "Nexon",
+        "year": 2022,
+        "engineVariant": "1.2L Turbo Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Engine warning lamp remains illuminated",
+      "dtc": [],
+      "symptomTags": [
+        "warning lamp",
+        "engine"
+      ],
+      "testsPerformed": [
+        "Diagnostic scan and qualified electrical inspection"
+      ],
+      "rootCause": "Electrical connector fault identified during investigation",
+      "repairSummary": "Recorded connector repair and diagnostic follow-up",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-08-02T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-033",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Tata",
+        "model": "Nexon",
+        "year": 2022,
+        "engineVariant": "1.2L Turbo Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Cabin blower operates intermittently",
+      "dtc": [],
+      "symptomTags": [
+        "blower",
+        "intermittent airflow"
+      ],
+      "testsPerformed": [
+        "Ventilation and electrical assessment"
+      ],
+      "rootCause": "Blower electrical fault confirmed",
+      "repairSummary": "Recorded blower circuit repair and functional check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-08-04T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-034",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Tata",
+        "model": "Nexon",
+        "year": 2022,
+        "engineVariant": "1.2L Turbo Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Vibration noted at road speed",
+      "dtc": [],
+      "symptomTags": [
+        "vibration",
+        "wheel"
+      ],
+      "testsPerformed": [
+        "Wheel and tyre assessment"
+      ],
+      "rootCause": "Wheel imbalance confirmed by workshop equipment",
+      "repairSummary": "Recorded wheel service and post-repair review",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-08-06T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-035",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Tata",
+        "model": "Nexon",
+        "year": 2022,
+        "engineVariant": "1.2L Turbo Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Coolant warning reported by customer",
+      "dtc": [],
+      "symptomTags": [
+        "cooling",
+        "warning"
+      ],
+      "testsPerformed": [
+        "Cooling system condition assessment"
+      ],
+      "rootCause": "Cooling system leak confirmed during inspection",
+      "repairSummary": "Recorded leak repair and qualified verification",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-08-08T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-036",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Tata",
+        "model": "Nexon",
+        "year": 2022,
+        "engineVariant": "1.2L Turbo Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Headlamp operates intermittently",
+      "dtc": [],
+      "symptomTags": [
+        "lighting",
+        "electrical"
+      ],
+      "testsPerformed": [
+        "Electrical and lamp inspection"
+      ],
+      "rootCause": "Lighting circuit connection fault confirmed",
+      "repairSummary": "Recorded connection repair and functional check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-08-10T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-037",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Honda",
+        "model": "City",
+        "year": 2019,
+        "engineVariant": "1.5L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "AC cooling insufficient; cabin stays warm",
+      "dtc": [],
+      "symptomTags": [
+        "ac cooling",
+        "warm cabin"
+      ],
+      "testsPerformed": [
+        "Leak inspection and system performance assessment"
+      ],
+      "rootCause": "Refrigerant leak confirmed by qualified inspection",
+      "repairSummary": "Recorded leak rectification and AC performance verification",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-08-12T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-038",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Honda",
+        "model": "City",
+        "year": 2019,
+        "engineVariant": "1.5L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "AC blows warm during slow traffic",
+      "dtc": [],
+      "symptomTags": [
+        "ac cooling",
+        "intermittent cooling"
+      ],
+      "testsPerformed": [
+        "Electrical and AC performance assessment"
+      ],
+      "rootCause": "Condenser fan fault confirmed during inspection",
+      "repairSummary": "Recorded fan repair and post-repair verification",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-08-14T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-039",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Honda",
+        "model": "City",
+        "year": 2019,
+        "engineVariant": "1.5L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "AC airflow weak even at high blower setting",
+      "dtc": [],
+      "symptomTags": [
+        "ac cooling",
+        "weak airflow"
+      ],
+      "testsPerformed": [
+        "Cabin airflow and ventilation inspection"
+      ],
+      "rootCause": "Airflow restriction confirmed",
+      "repairSummary": "Recorded airflow restriction rectification and functional check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-08-16T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-040",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Honda",
+        "model": "City",
+        "year": 2019,
+        "engineVariant": "1.5L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Engine starts slowly after overnight parking",
+      "dtc": [],
+      "symptomTags": [
+        "starting",
+        "battery"
+      ],
+      "testsPerformed": [
+        "Battery and charging system assessment"
+      ],
+      "rootCause": "Battery condition below workshop-approved criteria",
+      "repairSummary": "Recorded battery replacement and charging check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-08-18T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-041",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Honda",
+        "model": "City",
+        "year": 2019,
+        "engineVariant": "1.5L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Squeal heard during braking",
+      "dtc": [],
+      "symptomTags": [
+        "braking",
+        "noise"
+      ],
+      "testsPerformed": [
+        "Brake inspection and measurement review"
+      ],
+      "rootCause": "Brake component wear confirmed by qualified inspection",
+      "repairSummary": "Recorded approved brake service and qualified QC inspection",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-08-20T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-042",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Honda",
+        "model": "City",
+        "year": 2019,
+        "engineVariant": "1.5L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Vehicle pulls to one side while driving",
+      "dtc": [],
+      "symptomTags": [
+        "steering",
+        "alignment"
+      ],
+      "testsPerformed": [
+        "Tyre inspection and alignment assessment"
+      ],
+      "rootCause": "Not eligible as verified repair knowledge; investigation or QC incomplete",
+      "repairSummary": "Repair attempt documented; final QC did not pass",
+      "qualityStatus": "QC_FAILED",
+      "repeatComplaint": false,
+      "completedAt": "2026-08-22T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": false,
+      "embeddingMetadata": null,
+      "indexStatus": "EXCLUDED"
+    },
+    {
+      "id": "SYN-043",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Honda",
+        "model": "City",
+        "year": 2019,
+        "engineVariant": "1.5L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Engine oil service reminder displayed",
+      "dtc": [],
+      "symptomTags": [
+        "maintenance",
+        "oil service"
+      ],
+      "testsPerformed": [
+        "Service history and material verification"
+      ],
+      "rootCause": "Scheduled maintenance due",
+      "repairSummary": "Recorded approved oil and filter service",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-08-24T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-044",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Honda",
+        "model": "City",
+        "year": 2019,
+        "engineVariant": "1.5L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Engine warning lamp remains illuminated",
+      "dtc": [],
+      "symptomTags": [
+        "warning lamp",
+        "engine"
+      ],
+      "testsPerformed": [
+        "Diagnostic scan and qualified electrical inspection"
+      ],
+      "rootCause": "Electrical connector fault identified during investigation",
+      "repairSummary": "Recorded connector repair and diagnostic follow-up",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-08-26T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-045",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Honda",
+        "model": "City",
+        "year": 2019,
+        "engineVariant": "1.5L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Cabin blower operates intermittently",
+      "dtc": [],
+      "symptomTags": [
+        "blower",
+        "intermittent airflow"
+      ],
+      "testsPerformed": [
+        "Ventilation and electrical assessment"
+      ],
+      "rootCause": "Blower electrical fault confirmed",
+      "repairSummary": "Recorded blower circuit repair and functional check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-08-28T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-046",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Honda",
+        "model": "City",
+        "year": 2019,
+        "engineVariant": "1.5L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Vibration noted at road speed",
+      "dtc": [],
+      "symptomTags": [
+        "vibration",
+        "wheel"
+      ],
+      "testsPerformed": [
+        "Wheel and tyre assessment"
+      ],
+      "rootCause": "Wheel imbalance confirmed by workshop equipment",
+      "repairSummary": "Recorded wheel service and post-repair review",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-08-30T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-047",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Honda",
+        "model": "City",
+        "year": 2019,
+        "engineVariant": "1.5L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Coolant warning reported by customer",
+      "dtc": [],
+      "symptomTags": [
+        "cooling",
+        "warning"
+      ],
+      "testsPerformed": [
+        "Cooling system condition assessment"
+      ],
+      "rootCause": "Cooling system leak confirmed during inspection",
+      "repairSummary": "Recorded leak repair and qualified verification",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-09-01T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-048",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Honda",
+        "model": "City",
+        "year": 2019,
+        "engineVariant": "1.5L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "Headlamp operates intermittently",
+      "dtc": [],
+      "symptomTags": [
+        "lighting",
+        "electrical"
+      ],
+      "testsPerformed": [
+        "Electrical and lamp inspection"
+      ],
+      "rootCause": "Lighting circuit connection fault confirmed",
+      "repairSummary": "Recorded connection repair and functional check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-09-03T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-049",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Toyota",
+        "model": "Innova Crysta",
+        "year": 2021,
+        "engineVariant": "2.4L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "AC cooling insufficient; cabin stays warm",
+      "dtc": [],
+      "symptomTags": [
+        "ac cooling",
+        "warm cabin"
+      ],
+      "testsPerformed": [
+        "Leak inspection and system performance assessment"
+      ],
+      "rootCause": "Refrigerant leak confirmed by qualified inspection",
+      "repairSummary": "Recorded leak rectification and AC performance verification",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-09-05T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-050",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Toyota",
+        "model": "Innova Crysta",
+        "year": 2021,
+        "engineVariant": "2.4L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "AC blows warm during slow traffic",
+      "dtc": [],
+      "symptomTags": [
+        "ac cooling",
+        "intermittent cooling"
+      ],
+      "testsPerformed": [
+        "Electrical and AC performance assessment"
+      ],
+      "rootCause": "Condenser fan fault confirmed during inspection",
+      "repairSummary": "Recorded fan repair and post-repair verification",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-09-07T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-051",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Toyota",
+        "model": "Innova Crysta",
+        "year": 2021,
+        "engineVariant": "2.4L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "AC airflow weak even at high blower setting",
+      "dtc": [],
+      "symptomTags": [
+        "ac cooling",
+        "weak airflow"
+      ],
+      "testsPerformed": [
+        "Cabin airflow and ventilation inspection"
+      ],
+      "rootCause": "Airflow restriction confirmed",
+      "repairSummary": "Recorded airflow restriction rectification and functional check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-09-09T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-052",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Toyota",
+        "model": "Innova Crysta",
+        "year": 2021,
+        "engineVariant": "2.4L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "Engine starts slowly after overnight parking",
+      "dtc": [],
+      "symptomTags": [
+        "starting",
+        "battery"
+      ],
+      "testsPerformed": [
+        "Battery and charging system assessment"
+      ],
+      "rootCause": "Battery condition below workshop-approved criteria",
+      "repairSummary": "Recorded battery replacement and charging check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-09-11T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-053",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Toyota",
+        "model": "Innova Crysta",
+        "year": 2021,
+        "engineVariant": "2.4L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "Squeal heard during braking",
+      "dtc": [],
+      "symptomTags": [
+        "braking",
+        "noise"
+      ],
+      "testsPerformed": [
+        "Brake inspection and measurement review"
+      ],
+      "rootCause": "Brake component wear confirmed by qualified inspection",
+      "repairSummary": "Recorded approved brake service and qualified QC inspection",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-09-13T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-054",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Toyota",
+        "model": "Innova Crysta",
+        "year": 2021,
+        "engineVariant": "2.4L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "Vehicle pulls to one side while driving",
+      "dtc": [],
+      "symptomTags": [
+        "steering",
+        "alignment"
+      ],
+      "testsPerformed": [
+        "Tyre inspection and alignment assessment"
+      ],
+      "rootCause": "Alignment deviation identified on equipment report",
+      "repairSummary": "Recorded alignment service and equipment report review",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-09-15T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-055",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Toyota",
+        "model": "Innova Crysta",
+        "year": 2021,
+        "engineVariant": "2.4L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "Engine oil service reminder displayed",
+      "dtc": [],
+      "symptomTags": [
+        "maintenance",
+        "oil service"
+      ],
+      "testsPerformed": [
+        "Service history and material verification"
+      ],
+      "rootCause": "Scheduled maintenance due",
+      "repairSummary": "Recorded approved oil and filter service",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-09-17T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-056",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Toyota",
+        "model": "Innova Crysta",
+        "year": 2021,
+        "engineVariant": "2.4L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "Engine warning lamp remains illuminated",
+      "dtc": [],
+      "symptomTags": [
+        "warning lamp",
+        "engine"
+      ],
+      "testsPerformed": [
+        "Diagnostic scan and qualified electrical inspection"
+      ],
+      "rootCause": "Not eligible as verified repair knowledge; investigation or QC incomplete",
+      "repairSummary": "Prior work documented; repeat complaint requires investigation",
+      "qualityStatus": "UNDER_REVIEW",
+      "repeatComplaint": true,
+      "completedAt": "2026-09-19T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": false,
+      "embeddingMetadata": null,
+      "indexStatus": "EXCLUDED"
+    },
+    {
+      "id": "SYN-057",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Toyota",
+        "model": "Innova Crysta",
+        "year": 2021,
+        "engineVariant": "2.4L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "Cabin blower operates intermittently",
+      "dtc": [],
+      "symptomTags": [
+        "blower",
+        "intermittent airflow"
+      ],
+      "testsPerformed": [
+        "Ventilation and electrical assessment"
+      ],
+      "rootCause": "Blower electrical fault confirmed",
+      "repairSummary": "Recorded blower circuit repair and functional check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-09-21T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-058",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Toyota",
+        "model": "Innova Crysta",
+        "year": 2021,
+        "engineVariant": "2.4L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "Vibration noted at road speed",
+      "dtc": [],
+      "symptomTags": [
+        "vibration",
+        "wheel"
+      ],
+      "testsPerformed": [
+        "Wheel and tyre assessment"
+      ],
+      "rootCause": "Wheel imbalance confirmed by workshop equipment",
+      "repairSummary": "Recorded wheel service and post-repair review",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-09-23T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-059",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Toyota",
+        "model": "Innova Crysta",
+        "year": 2021,
+        "engineVariant": "2.4L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "Coolant warning reported by customer",
+      "dtc": [],
+      "symptomTags": [
+        "cooling",
+        "warning"
+      ],
+      "testsPerformed": [
+        "Cooling system condition assessment"
+      ],
+      "rootCause": "Cooling system leak confirmed during inspection",
+      "repairSummary": "Recorded leak repair and qualified verification",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-09-25T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-060",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Toyota",
+        "model": "Innova Crysta",
+        "year": 2021,
+        "engineVariant": "2.4L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "Headlamp operates intermittently",
+      "dtc": [],
+      "symptomTags": [
+        "lighting",
+        "electrical"
+      ],
+      "testsPerformed": [
+        "Electrical and lamp inspection"
+      ],
+      "rootCause": "Lighting circuit connection fault confirmed",
+      "repairSummary": "Recorded connection repair and functional check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-09-27T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-061",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "Creta",
+        "year": 2022,
+        "engineVariant": "1.5L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "AC cooling insufficient; cabin stays warm",
+      "dtc": [],
+      "symptomTags": [
+        "ac cooling",
+        "warm cabin"
+      ],
+      "testsPerformed": [
+        "Leak inspection and system performance assessment"
+      ],
+      "rootCause": "Refrigerant leak confirmed by qualified inspection",
+      "repairSummary": "Recorded leak rectification and AC performance verification",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-09-29T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-062",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "Creta",
+        "year": 2022,
+        "engineVariant": "1.5L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "AC blows warm during slow traffic",
+      "dtc": [],
+      "symptomTags": [
+        "ac cooling",
+        "intermittent cooling"
+      ],
+      "testsPerformed": [
+        "Electrical and AC performance assessment"
+      ],
+      "rootCause": "Condenser fan fault confirmed during inspection",
+      "repairSummary": "Recorded fan repair and post-repair verification",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-10-01T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-063",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "Creta",
+        "year": 2022,
+        "engineVariant": "1.5L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "AC airflow weak even at high blower setting",
+      "dtc": [],
+      "symptomTags": [
+        "ac cooling",
+        "weak airflow"
+      ],
+      "testsPerformed": [
+        "Cabin airflow and ventilation inspection"
+      ],
+      "rootCause": "Airflow restriction confirmed",
+      "repairSummary": "Recorded airflow restriction rectification and functional check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-10-03T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-064",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "Creta",
+        "year": 2022,
+        "engineVariant": "1.5L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "Engine starts slowly after overnight parking",
+      "dtc": [],
+      "symptomTags": [
+        "starting",
+        "battery"
+      ],
+      "testsPerformed": [
+        "Battery and charging system assessment"
+      ],
+      "rootCause": "Battery condition below workshop-approved criteria",
+      "repairSummary": "Recorded battery replacement and charging check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-10-05T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-065",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "Creta",
+        "year": 2022,
+        "engineVariant": "1.5L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "Squeal heard during braking",
+      "dtc": [],
+      "symptomTags": [
+        "braking",
+        "noise"
+      ],
+      "testsPerformed": [
+        "Brake inspection and measurement review"
+      ],
+      "rootCause": "Brake component wear confirmed by qualified inspection",
+      "repairSummary": "Recorded approved brake service and qualified QC inspection",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-10-07T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-066",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "Creta",
+        "year": 2022,
+        "engineVariant": "1.5L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "Vehicle pulls to one side while driving",
+      "dtc": [],
+      "symptomTags": [
+        "steering",
+        "alignment"
+      ],
+      "testsPerformed": [
+        "Tyre inspection and alignment assessment"
+      ],
+      "rootCause": "Alignment deviation identified on equipment report",
+      "repairSummary": "Recorded alignment service and equipment report review",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-10-09T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-067",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "Creta",
+        "year": 2022,
+        "engineVariant": "1.5L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "Engine oil service reminder displayed",
+      "dtc": [],
+      "symptomTags": [
+        "maintenance",
+        "oil service"
+      ],
+      "testsPerformed": [
+        "Service history and material verification"
+      ],
+      "rootCause": "Scheduled maintenance due",
+      "repairSummary": "Recorded approved oil and filter service",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-10-11T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-068",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "Creta",
+        "year": 2022,
+        "engineVariant": "1.5L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "Engine warning lamp remains illuminated",
+      "dtc": [],
+      "symptomTags": [
+        "warning lamp",
+        "engine"
+      ],
+      "testsPerformed": [
+        "Diagnostic scan and qualified electrical inspection"
+      ],
+      "rootCause": "Electrical connector fault identified during investigation",
+      "repairSummary": "Recorded connector repair and diagnostic follow-up",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-10-13T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-069",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "Creta",
+        "year": 2022,
+        "engineVariant": "1.5L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "Cabin blower operates intermittently",
+      "dtc": [],
+      "symptomTags": [
+        "blower",
+        "intermittent airflow"
+      ],
+      "testsPerformed": [
+        "Ventilation and electrical assessment"
+      ],
+      "rootCause": "Blower electrical fault confirmed",
+      "repairSummary": "Recorded blower circuit repair and functional check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-10-15T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-070",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "Creta",
+        "year": 2022,
+        "engineVariant": "1.5L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "Vibration noted at road speed",
+      "dtc": [],
+      "symptomTags": [
+        "vibration",
+        "wheel"
+      ],
+      "testsPerformed": [
+        "Wheel and tyre assessment"
+      ],
+      "rootCause": "Wheel imbalance confirmed by workshop equipment",
+      "repairSummary": "Recorded wheel service and post-repair review",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-10-17T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-071",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "Creta",
+        "year": 2022,
+        "engineVariant": "1.5L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "Coolant warning reported by customer",
+      "dtc": [],
+      "symptomTags": [
+        "cooling",
+        "warning"
+      ],
+      "testsPerformed": [
+        "Cooling system condition assessment"
+      ],
+      "rootCause": "Not eligible as verified repair knowledge; investigation or QC incomplete",
+      "repairSummary": "Repair attempt documented; final QC did not pass",
+      "qualityStatus": "QC_FAILED",
+      "repeatComplaint": false,
+      "completedAt": "2026-10-19T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": false,
+      "embeddingMetadata": null,
+      "indexStatus": "EXCLUDED"
+    },
+    {
+      "id": "SYN-072",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional workshop scenario for MVP demonstration; not an actual service record or manufacturer guidance.",
+      "branchId": "chennai",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "Creta",
+        "year": 2022,
+        "engineVariant": "1.5L Diesel",
+        "fuel": "Diesel"
+      },
+      "complaint": "Headlamp operates intermittently",
+      "dtc": [],
+      "symptomTags": [
+        "lighting",
+        "electrical"
+      ],
+      "testsPerformed": [
+        "Electrical and lamp inspection"
+      ],
+      "rootCause": "Lighting circuit connection fault confirmed",
+      "repairSummary": "Recorded connection repair and functional check",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-10-21T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-EX-01",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional exclusion-test scenario, not actual workshop history.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "i20",
+        "year": 2020,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "AC cooling insufficient; repair attempt failed QC",
+      "dtc": [],
+      "symptomTags": [
+        "ac cooling",
+        "warm cabin"
+      ],
+      "testsPerformed": [
+        "Illustrative AC performance assessment"
+      ],
+      "rootCause": "Unverified",
+      "repairSummary": "Unresolved; excluded from verified retrieval",
+      "qualityStatus": "QC_FAILED",
+      "repeatComplaint": false,
+      "completedAt": "2026-11-15T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": false,
+      "embeddingMetadata": null,
+      "indexStatus": "EXCLUDED"
+    },
+    {
+      "id": "SYN-EX-02",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional exclusion-test scenario, not actual workshop history.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "i20",
+        "year": 2020,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "AC cooling insufficient; customer returned with same complaint",
+      "dtc": [],
+      "symptomTags": [
+        "ac cooling",
+        "warm cabin"
+      ],
+      "testsPerformed": [
+        "Illustrative AC performance assessment"
+      ],
+      "rootCause": "Unverified",
+      "repairSummary": "Unresolved; excluded from verified retrieval",
+      "qualityStatus": "UNDER_REVIEW",
+      "repeatComplaint": true,
+      "completedAt": "2026-11-15T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": false,
+      "embeddingMetadata": null,
+      "indexStatus": "EXCLUDED"
+    },
+    {
+      "id": "SYN-EX-03",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional exclusion-test scenario, not actual workshop history.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "i20",
+        "year": 2015,
+        "engineVariant": "1.2L Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "AC cooling insufficient; older vehicle configuration",
+      "dtc": [],
+      "symptomTags": [
+        "ac cooling",
+        "warm cabin"
+      ],
+      "testsPerformed": [
+        "Illustrative AC performance assessment"
+      ],
+      "rootCause": "Illustrative airflow restriction",
+      "repairSummary": "Illustrative documented rectification and QC pass",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-11-15T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    },
+    {
+      "id": "SYN-EX-04",
+      "source": "SYNTHETIC_SEED",
+      "synthetic": true,
+      "provenance": "Fictional exclusion-test scenario, not actual workshop history.",
+      "branchId": "coimbatore",
+      "vehicle": {
+        "make": "Hyundai",
+        "model": "i20",
+        "year": 2020,
+        "engineVariant": "1.0L Turbo Petrol",
+        "fuel": "Petrol"
+      },
+      "complaint": "AC cooling insufficient; different engine configuration",
+      "dtc": [],
+      "symptomTags": [
+        "ac cooling",
+        "warm cabin"
+      ],
+      "testsPerformed": [
+        "Illustrative AC performance assessment"
+      ],
+      "rootCause": "Illustrative airflow restriction",
+      "repairSummary": "Illustrative documented rectification and QC pass",
+      "qualityStatus": "QC_PASSED",
+      "repeatComplaint": false,
+      "completedAt": "2026-11-15T10:00:00Z",
+      "sourceJobId": null,
+      "eligibleForRetrieval": true,
+      "embeddingMetadata": null,
+      "indexStatus": "PENDING"
+    }
+  ]
+}

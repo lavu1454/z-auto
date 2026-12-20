@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  --z-sidebar: #0B1930;
+  --z-primary: #155EEF;
+  --z-primary-hover: #1048C7;
+  --z-selected-bg: #EAF1FF;
+  --z-canvas: #F1F5F9;
+  --z-card: #FFFFFF;
+  --z-text: #0F172A;
+  --z-text-secondary: #334155;
+  --z-border: #DCE4EE;
+  --z-success: #15803D;
+  --z-warning: #B45309;
+  --z-error: #B91C1C;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #0F172A;
+    background-color: #F1F5F9;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    background-color: #F1F5F9;
+    color: #0F172A;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.015em;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  button,
+  [type="button"],
+  [type="submit"],
+  a,
+  select,
+  input,
+  textarea {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #155EEF;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body.passport-print-active > #root,
+  body.passport-print-active .passport-no-print {
+    display: none !important;
+  }
+
+  body.passport-print-active .repair-passport-overlay {
+    position: static !important;
+    inset: auto !important;
+    background: transparent !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  body.passport-print-active .repair-passport-sheet {
+    max-width: none !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body.passport-print-active .passport-page-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  body.passport-print-active .passport-print-img {
+    max-height: 220px !important;
+    object-fit: contain !important;
+  }
+}
+
