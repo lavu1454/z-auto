@@ -11,6 +11,7 @@ import {
   type PassportImageLoadState,
 } from '../src/client/ui/passportPrintReadiness.ts';
 import { createApiServer } from '../src/server/app.ts';
+import { getSyntheticLegacyFixtureCopy, preferLocalBackupOrNull } from './helpers/syntheticFixtures.ts';
 import type {
   RepairPassportIntakePhotoItem,
   RepairPassportResponse,
@@ -381,11 +382,18 @@ test('Unchecked task evidence stays excluded in Customer Preview while verified 
 });
 
 test('Historical JOB-2026-0001 passport preserves zero intake photo interference in disposable backup copy', async () => {
-  const backupDir = path.resolve('backups/data-backup-pre-setup-2026-12-19T16-20-03-780Z');
+  const backupDir = preferLocalBackupOrNull(
+    path.resolve('backups/data-backup-pre-setup-2026-12-19T16-20-03-780Z'),
+  );
   const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'zauto-print-ready-'));
   const dataDir = path.join(tmpRoot, 'data');
-  fs.cpSync(backupDir, dataDir, { recursive: true });
-  fs.mkdirSync(path.join(dataDir, 'evidence'), { recursive: true });
+  if (backupDir) {
+    fs.cpSync(backupDir, dataDir, { recursive: true });
+    fs.mkdirSync(path.join(dataDir, 'evidence'), { recursive: true });
+  } else {
+    const syn = await getSyntheticLegacyFixtureCopy({ prefix: 'zauto-print-syn-' });
+    fs.cpSync(syn.dataDir, dataDir, { recursive: true });
+  }
 
   const ctx = await createApiServer({ dataDir, demoMode: true });
   const server = http.createServer(ctx.app);

@@ -382,6 +382,64 @@ function inferExtensionPointId(
   return isChecklistStyle ? 'booking.intake_checklist' : 'booking.intake_form';
 }
 
+const AUTOMOTIVE_ACRONYMS = new Set([
+  'AC',
+  'A/C',
+  'VIN',
+  'DTC',
+  'OBD',
+  'ABS',
+  'SRS',
+  'HVAC',
+  'RPM',
+  'PSI',
+  'ECU',
+  'TPMS',
+  'OEM',
+  'KM',
+  'LED',
+  'QC',
+  'ID',
+]);
+
+function normalizeExtractedLabel(raw: string): string {
+  let cleaned = raw
+    // Strip leading item numbering like "1.", "1)", "Q1:", "A2."
+    .replace(/^(?:[QqAa]?\d{1,2}[.)\]:]\s+|[a-zA-Z][.)]\s+)/, '')
+    .replace(/_{2,}/g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/[:\-|,;]+$/, '')
+    .trim();
+
+  if (!cleaned) return '';
+
+  // Convert ALL-CAPS OCR headings/labels to readable Title Case while preserving acronyms
+  const lettersOnly = cleaned.replace(/[^A-Za-z]/g, '');
+  if (lettersOnly.length >= 4 && lettersOnly === lettersOnly.toUpperCase()) {
+    cleaned = cleaned
+      .split(/\s+/)
+      .map((word) => {
+        const upper = word.toUpperCase();
+        if (AUTOMOTIVE_ACRONYMS.has(upper)) return upper;
+        const lower = word.toLowerCase();
+        return lower.charAt(0).toUpperCase() + lower.slice(1);
+      })
+      .join(' ');
+  }
+
+  return cleaned.slice(0, 100);
+}
+
+function isFragmentedOcrLabel(label: string): boolean {
+  const words = label.split(/\s+/).filter(Boolean);
+  if (words.length >= 3) {
+    const singleCharWords = words.filter((w) => w.replace(/[^A-Za-z0-9]/g, '').length <= 1).length;
+    if (singleCharWords / words.length > 0.5) return true;
+  }
+  const alnum = (label.match(/[A-Za-z0-9]/g) ?? []).length;
+  return label.length >= 5 && alnum / label.length < 0.45;
+}
+
 function inferFieldTypeAndMeta(rawLine: string): {
   suggestedLabel: string;
   suggestedType: WorkshopCustomFieldType;
@@ -423,10 +481,10 @@ function inferFieldTypeAndMeta(rawLine: string): {
     }
   }
 
-  // Strip trailing blank fill-in lines or empty brackets
+  // Strip trailing blank fill-in lines or empty brackets, normalize spacing/capitalization
   left = left.replace(/_{2,}/g, '').replace(/\s+/g, ' ').trim();
   const { label: labelWithoutUnit, unit } = extractUnitAndCleanLabel(left);
-  const suggestedLabel = labelWithoutUnit.replace(/[:\-|]+$/, '').trim().slice(0, 100);
+  const suggestedLabel = normalizeExtractedLabel(labelWithoutUnit);
 
   const explicitOptions = parseCandidateOptions(right);
   if (explicitOptions) {
@@ -1096,6 +1154,28 @@ export async function processBlankFormUpload(
       reviewStatus = 'PRIVACY_WARNING';
     } else if (item.hasPopulatedValue && !item.piiWarning && reviewStatus !== 'UNSAFE_EXCLUDED') {
       reviewStatus = 'PRIVACY_WARNING';
+    }
+
+    if (!item.unsafeContentWarning && !item.piiWarning) {
+      if (isFragmentedOcrLabel(item.safeLabel)) {
+        suggestedAction = 'IGNORE';
+        reviewStatus = 'REVIEW_REQUIRED';
+        ambiguityWarning =
+          ambiguityWarning ??
+          'Fragmented or noisy OCR text detected. Correct the label from the source image or exclude it.';
+      } else if (
+        item.lineOcrConfidence !== null &&
+        item.lineOcrConfidence < 60 &&
+        suggestedAction !== 'IGNORE'
+      ) {
+        if (suggestedAction === 'ADD_NEW_FIELD' || suggestedAction === 'ADD_CHECKLIST_ITEM') {
+          suggestedAction = 'REVIEW_AMBIGUOUS';
+        }
+        reviewStatus = 'REVIEW_REQUIRED';
+        ambiguityWarning =
+          ambiguityWarning ??
+          `Low OCR recognition confidence (${item.lineOcrConfidence}%). Verify or correct the label against the source region.`;
+      }
     }
 
     const piiOrPopulatedWarning =

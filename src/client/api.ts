@@ -80,6 +80,7 @@ import type {
   WorkshopSetupVersion,
   ReportAmendmentRecord,
   ReportDesignerOverviewResponse,
+  ResolvedReportBranding,
   WorkshopBrandingAsset,
   WorkshopBrandingContent,
   WorkshopBrandingSeries,
@@ -1107,6 +1108,10 @@ export const api = {
     }),
 
   // Phase 7: Report Designer, Branding & Audited Amendments
+  getEffectiveBranding: (branchId?: string) => {
+    const qs = branchId && branchId !== 'ALL' ? `?branchId=${encodeURIComponent(branchId)}` : '';
+    return requestJson<ResolvedReportBranding>(`/api/branding/effective${qs}`);
+  },
   getReportDesignerOverview: () =>
     requestJson<ReportDesignerOverviewResponse>('/api/workshop-setup/report-designer'),
   uploadBrandingLogo: (payload: {

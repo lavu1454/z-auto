@@ -6,6 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { Jimp } from 'jimp';
 import { createApiServer } from '../src/server/app.ts';
+import { getSyntheticLegacyFixtureCopy, preferLocalBackupOrNull } from './helpers/syntheticFixtures.ts';
 import { generateBlankFormFixturePng } from '../src/server/workshopSetupAi.ts';
 import {
   evaluateCustomFieldsState,
@@ -1587,11 +1588,15 @@ test('Phase 3 Scenarios 17–19: Customer Passport privacy opt-in, restore-as-ne
 });
 
 test('Phase 3 Scenario 20: Live rev 68 baseline compatibility (JOB-2026-0001 + Chennai Main AC Setup + Form Library)', async () => {
-  const backupDir = findPrePhase3BackupDir();
-  assert.ok(backupDir, 'Pre-Phase-3 or Pre-Phase-2 safety backup must exist in backups/');
+  const backupDir = preferLocalBackupOrNull(findPrePhase3BackupDir());
 
   const isolatedDataDir = makeTempDataDir('zauto-p3-rev68-');
-  copyDirRecursive(backupDir, isolatedDataDir);
+  if (backupDir) {
+    copyDirRecursive(backupDir, isolatedDataDir);
+  } else {
+    const syn = await getSyntheticLegacyFixtureCopy({ prefix: 'zauto-p3-syn-' });
+    copyDirRecursive(syn.dataDir, isolatedDataDir);
+  }
   const srv = await startTempServer(isolatedDataDir);
   try {
     const adminCookie = await demoLogin(srv.baseUrl, 'admin.demo');

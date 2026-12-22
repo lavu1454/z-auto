@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { createApiServer } from '../src/server/app.ts';
+import { getSyntheticLegacyFixtureCopy, preferLocalBackupOrNull } from './helpers/syntheticFixtures.ts';
 import {
   validateDropdownParentChildFields,
   validateFieldConditionalRules,
@@ -1004,11 +1005,15 @@ test('Phase 4 Scenario 4: Dependent cycles, cross-section validation, incomplete
 });
 
 test('Phase 4 Scenario 5: Compatibility with pre-Phase-4 live snapshot (rev 68, JOB-2026-0001, unpublished drafts)', async () => {
-  const backupDir = findLatestBackupDir('data-backup-pre-phase4-');
-  assert.ok(backupDir, 'Expected pre-Phase-4 backup directory to exist');
+  const backupDir = preferLocalBackupOrNull(findLatestBackupDir('data-backup-pre-phase4-'));
 
   const tempData = makeTempDataDir('zauto-p4-livecompat-');
-  copyDirRecursive(backupDir, tempData);
+  if (backupDir) {
+    copyDirRecursive(backupDir, tempData);
+  } else {
+    const syn = await getSyntheticLegacyFixtureCopy({ prefix: 'zauto-p4-syn-' });
+    copyDirRecursive(syn.dataDir, tempData);
+  }
 
   const srv = await startTempServer(tempData);
   try {

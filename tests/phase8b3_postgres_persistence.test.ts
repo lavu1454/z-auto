@@ -461,14 +461,17 @@ test(
   },
 );
 
-test('Phase 8B.3: FirebaseIdentityVerifier fails closed on missing or invalid tokens', async () => {
+test('Phase 8B.3: FirebaseIdentityVerifier fails closed on missing, unconfigured, or invalid tokens', async () => {
   const verifier = new FirebaseIdentityVerifier();
   await assert.rejects(
     () => verifier.verifyIdToken(''),
     (err: unknown) => (err as { code?: string }).code === 'MISSING_ID_TOKEN',
   );
+  const expectedInvalidCode = verifier.configured
+    ? 'INVALID_ID_TOKEN'
+    : 'AUTH_PROVIDER_NOT_CONFIGURED';
   await assert.rejects(
     () => verifier.verifyIdToken('not-a-valid-firebase-jwt'),
-    (err: unknown) => (err as { code?: string }).code === 'INVALID_ID_TOKEN',
+    (err: unknown) => (err as { code?: string }).code === expectedInvalidCode,
   );
 });

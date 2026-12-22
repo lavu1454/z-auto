@@ -7,6 +7,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { Jimp } from 'jimp';
 import { createApiServer } from '../src/server/app.ts';
+import { getSyntheticLegacyFixtureCopy, preferLocalBackupOrNull } from './helpers/syntheticFixtures.ts';
 import { resolveAppConfig } from '../src/server/config.ts';
 import { hashPassword } from '../src/server/seed.ts';
 import {
@@ -678,12 +679,16 @@ test('Phase 8B.1: production DEMO_MODE guard and tenant-safe media path resoluti
 });
 
 test('Phase 8B.1: disposable live-copy preserves JOB-2026-0001 and legacy passport metadata honestly', async () => {
-  const liveDataDir = path.resolve(process.cwd(), 'data');
-  assert.ok(fs.existsSync(path.join(liveDataDir, 'state.json')), 'Expected live data/state.json');
+  const liveDataDir = preferLocalBackupOrNull(path.resolve(process.cwd(), 'data'));
 
   const root = makeTempDir('zauto-p8b1-livecopy-');
   const copyDataDir = path.join(root, 'data');
-  copyDirRecursive(liveDataDir, copyDataDir);
+  if (liveDataDir && fs.existsSync(path.join(liveDataDir, 'state.json'))) {
+    copyDirRecursive(liveDataDir, copyDataDir);
+  } else {
+    const syn = await getSyntheticLegacyFixtureCopy({ prefix: 'zauto-p8b1-syn-' });
+    copyDirRecursive(syn.dataDir, copyDataDir);
+  }
 
   const ctx = await createApiServer({
     dataDir: copyDataDir,

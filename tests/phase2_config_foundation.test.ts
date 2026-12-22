@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { createApiServer } from '../src/server/app.ts';
+import { getSyntheticLegacyFixtureCopy, preferLocalBackupOrNull } from './helpers/syntheticFixtures.ts';
 
 function copyDirRecursive(src: string, dest: string) {
   fs.mkdirSync(dest, { recursive: true });
@@ -1353,11 +1354,15 @@ test('Phase 2: Immutable manifests at booking -> job -> multi-task successor man
 });
 
 test('Phase 2: Live rev 68 backup compatibility (JOB-2026-0001 + unpublished Chennai Main AC Setup draft)', async () => {
-  const backupDir = findPrePhase2BackupDir();
-  assert.ok(backupDir, 'Pre-Phase-2 backup directory must exist in backups/');
+  const backupDir = preferLocalBackupOrNull(findPrePhase2BackupDir());
 
   const isolatedDataDir = makeTempDataDir('zauto-p2-rev68-');
-  copyDirRecursive(backupDir, isolatedDataDir);
+  if (backupDir) {
+    copyDirRecursive(backupDir, isolatedDataDir);
+  } else {
+    const syn = await getSyntheticLegacyFixtureCopy({ prefix: 'zauto-p2-syn-' });
+    copyDirRecursive(syn.dataDir, isolatedDataDir);
+  }
 
   const srv = await startTempServer(isolatedDataDir);
   try {

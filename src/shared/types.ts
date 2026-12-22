@@ -2584,6 +2584,8 @@ export interface WorkshopBrandingAsset {
 
 export interface WorkshopBrandingContent {
   displayWorkshopName: string;
+  tagline?: string;
+  website?: string;
   contactPhone: string;
   contactEmail: string;
   addressText: string;

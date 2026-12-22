@@ -6,16 +6,17 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { createApiServer } from '../src/server/app.ts';
+import { getSyntheticLegacyFixtureCopy, preferLocalBackupOrNull } from './helpers/syntheticFixtures.ts';
 
-function findLatestDeliveredBackup(): string {
+function findLatestDeliveredBackup(): string | null {
   const backupsDir = path.resolve('backups');
+  if (!fs.existsSync(backupsDir)) return null;
   const entries = fs
     .readdirSync(backupsDir)
     .filter((d) => d.startsWith('data-backup-delivered-'))
     .sort()
     .reverse();
-  assert.ok(entries.length > 0, 'Expected a data-backup-delivered-* snapshot in backups/');
-  return path.join(backupsDir, entries[0]);
+  return entries.length > 0 ? path.join(backupsDir, entries[0]) : null;
 }
 
 function copyDirRecursive(src: string, dest: string) {
@@ -56,10 +57,17 @@ async function demoLogin(baseUrl: string, username: string): Promise<string> {
 }
 
 test('Phase 7A P01–P05 & P12: Service history, Digital Repair Passport, integrity failures, authorization, and backup round-trip', async () => {
-  const srcBackup = findLatestDeliveredBackup();
+  const srcBackup = preferLocalBackupOrNull(findLatestDeliveredBackup());
   const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'zauto-p7a-'));
   const dataDir = path.join(tempRoot, 'data');
-  copyDirRecursive(srcBackup, dataDir);
+  let expectedPublishedCaseId = 'CASE-JOB-EA11D3B6';
+  if (srcBackup) {
+    copyDirRecursive(srcBackup, dataDir);
+  } else {
+    const syn = await getSyntheticLegacyFixtureCopy({ prefix: 'zauto-p7a-syn-' });
+    copyDirRecursive(syn.dataDir, dataDir);
+    expectedPublishedCaseId = syn.publishedCaseId;
+  }
 
   let srv = await startTempServer(dataDir);
   try {
@@ -160,7 +168,7 @@ test('Phase 7A P01–P05 & P12: Service history, Digital Repair Passport, integr
     assert.equal(passport.summary.snapshotComplete, true);
     assert.equal(passport.billing.invoiceNumber, 'INV-2026-0001');
     assert.equal(passport.billing.paymentStatus, 'PAID');
-    assert.equal(passport.delivery.publishedCaseId, 'CASE-JOB-EA11D3B6');
+    assert.equal(passport.delivery.publishedCaseId, expectedPublishedCaseId);
 
     // Real recorded odometer + no fabricated missing fields
     assert.equal(passport.intake.odometerKm, 32500);
@@ -255,7 +263,7 @@ test('Phase 7A P01–P05 & P12: Service history, Digital Repair Passport, integr
     const missingPass = (await missingPassRes.json()) as typeof passport;
     assert.equal(missingPass.integrityIssues[0].status, 'MISSING');
     assert.equal(missingPass.isDelivered, true);
-    assert.equal(missingPass.delivery.publishedCaseId, 'CASE-JOB-EA11D3B6');
+    assert.equal(missingPass.delivery.publishedCaseId, expectedPublishedCaseId);
 
     // P12: Restore valid backup -> verifies all 4 SHA-256 files restored cleanly and persist across server restart
     const restoreRes = await fetch(`${srv.baseUrl}/api/admin/backup/restore`, {

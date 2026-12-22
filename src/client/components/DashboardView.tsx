@@ -31,6 +31,7 @@ import type {
   JobStage,
   JobTab,
   PublicUser,
+  ResolvedReportBranding,
 } from '../../shared/types';
 
 function recommendedTabForStage(stage: JobStage): JobTab {
@@ -64,6 +65,7 @@ interface DashboardViewProps {
   user: PublicUser;
   dashboard: DashboardSummaryResponse | null;
   health: HealthResponse | null;
+  effectiveBranding?: ResolvedReportBranding | null;
   jobs: JobListItem[];
   branchFilter: string;
   onBranchFilterChange: (branchId: string) => void;
@@ -80,6 +82,7 @@ export function DashboardView({
   user,
   dashboard,
   health,
+  effectiveBranding = null,
   jobs,
   branchFilter,
   onBranchFilterChange,
@@ -144,8 +147,12 @@ export function DashboardView({
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Workshop Overview"
-        subtitle={`Live job card operations and verification queues across ${user.allowedBranchIds.map(formatBranchName).join(', ')}.`}
+        title={effectiveBranding?.config.displayWorkshopName?.trim() || 'Workshop Overview'}
+        subtitle={
+          effectiveBranding?.config.tagline?.trim()
+            ? `${effectiveBranding.config.tagline.trim()} · Live operations across ${user.allowedBranchIds.map(formatBranchName).join(', ')}.`
+            : `Live job card operations and verification queues across ${user.allowedBranchIds.map(formatBranchName).join(', ')}.`
+        }
         actions={
           <>
             {branches.length > 1 && (

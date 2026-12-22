@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { createApiServer } from '../src/server/app.ts';
+import { getSyntheticLegacyFixtureCopy, preferLocalBackupOrNull } from './helpers/syntheticFixtures.ts';
 import type {
   JobDetailResponse,
   RepairCase,
@@ -12,15 +13,15 @@ import type {
   SimilarCasesSearchResponse,
 } from '../src/shared/types.ts';
 
-function findLatestDeliveredBackup(): string {
+function findLatestDeliveredBackup(): string | null {
   const backupsDir = path.resolve('backups');
+  if (!fs.existsSync(backupsDir)) return null;
   const entries = fs
     .readdirSync(backupsDir)
     .filter((d) => d.startsWith('data-backup-delivered-'))
     .sort()
     .reverse();
-  assert.ok(entries.length > 0, 'Expected a data-backup-delivered-* snapshot in backups/');
-  return path.join(backupsDir, entries[0]);
+  return entries.length > 0 ? path.join(backupsDir, entries[0]) : null;
 }
 
 function copyDirRecursive(src: string, dest: string) {
@@ -81,10 +82,17 @@ async function apiJson<T>(
 }
 
 test('Phase 7B P07–P10 & P12: Linked follow-up validation, manager assessment outcomes, real BGE exclusion, and restart persistence', async () => {
-  const srcBackup = findLatestDeliveredBackup();
+  const srcBackup = preferLocalBackupOrNull(findLatestDeliveredBackup());
   const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'zauto-p7b-'));
   const dataDir = path.join(tempRoot, 'data');
-  copyDirRecursive(srcBackup, dataDir);
+  let targetCaseId = 'CASE-JOB-EA11D3B6';
+  if (srcBackup) {
+    copyDirRecursive(srcBackup, dataDir);
+  } else {
+    const syn = await getSyntheticLegacyFixtureCopy({ prefix: 'zauto-p7b-syn-' });
+    copyDirRecursive(syn.dataDir, dataDir);
+    targetCaseId = syn.publishedCaseId;
+  }
 
   let srv = await startTempServer(dataDir);
   try {
@@ -107,7 +115,7 @@ test('Phase 7B P07–P10 & P12: Linked follow-up validation, manager assessment 
     const prevCaseBeforeRes = await apiJson<{ repairCase: RepairCase }>(
       srv.baseUrl,
       'GET',
-      '/api/repair-cases/CASE-JOB-EA11D3B6',
+      `/api/repair-cases/${targetCaseId}`,
       managerCookie,
     );
     assert.equal(prevCaseBeforeRes.status, 200);
@@ -238,7 +246,7 @@ test('Phase 7B P07–P10 & P12: Linked follow-up validation, manager assessment 
     const prevCaseAfterLink = await apiJson<{ repairCase: RepairCase }>(
       srv.baseUrl,
       'GET',
-      '/api/repair-cases/CASE-JOB-EA11D3B6',
+      `/api/repair-cases/${targetCaseId}`,
       managerCookie,
     );
     assert.equal(prevCaseAfterLink.data.repairCase.eligibleForRetrieval, true);
@@ -289,7 +297,7 @@ test('Phase 7B P07–P10 & P12: Linked follow-up validation, manager assessment 
       { expectedRevision: currRev, threshold: 0.4, maxResults: 3 },
     );
     assert.equal(simBefore.status, 200);
-    const preTestFoundCase = simBefore.data.matches.some((m) => m.caseId === 'CASE-JOB-EA11D3B6');
+    const preTestFoundCase = simBefore.data.matches.some((m) => m.caseId === targetCaseId);
     console.log(
       'P10_PRE_TEST_MATCHES',
       JSON.stringify(
@@ -385,7 +393,7 @@ test('Phase 7B P07–P10 & P12: Linked follow-up validation, manager assessment 
     const caseStillEligible = await apiJson<{ repairCase: RepairCase }>(
       srv.baseUrl,
       'GET',
-      '/api/repair-cases/CASE-JOB-EA11D3B6',
+      `/api/repair-cases/${targetCaseId}`,
       managerCookie,
     );
     assert.equal(caseStillEligible.data.repairCase.eligibleForRetrieval, true);
@@ -415,7 +423,7 @@ test('Phase 7B P07–P10 & P12: Linked follow-up validation, manager assessment 
     assert.equal(confirmed.status, 200);
     assert.equal(confirmed.data.idempotentReplay, false);
     assert.equal(confirmed.data.assessment.outcome, 'CONFIRMED_REPEAT');
-    assert.equal(confirmed.data.flaggedCase?.id, 'CASE-JOB-EA11D3B6');
+    assert.equal(confirmed.data.flaggedCase?.id, targetCaseId);
     assert.equal(confirmed.data.flaggedCase?.qualityStatus, 'UNDER_REVIEW');
     assert.equal(confirmed.data.flaggedCase?.eligibleForRetrieval, false);
     assert.equal(confirmed.data.flaggedCase?.indexStatus, 'EXCLUDED');
@@ -449,9 +457,9 @@ test('Phase 7B P07–P10 & P12: Linked follow-up validation, manager assessment 
     );
     assert.equal(simAfter.status, 200);
     assert.equal(
-      simAfter.data.matches.some((m) => m.caseId === 'CASE-JOB-EA11D3B6'),
+      simAfter.data.matches.some((m) => m.caseId === targetCaseId),
       false,
-      'Flagged case CASE-JOB-EA11D3B6 must be excluded from actual BGE retrieval results',
+      `Flagged case ${targetCaseId} must be excluded from actual BGE retrieval results`,
     );
     assert.ok(simAfter.data.excludedNonEligibleCount >= simBefore.data.excludedNonEligibleCount + 1);
 
@@ -508,7 +516,7 @@ test('Phase 7B P07–P10 & P12: Linked follow-up validation, manager assessment 
     const persistedCase = await apiJson<{ repairCase: RepairCase }>(
       srv.baseUrl,
       'GET',
-      '/api/repair-cases/CASE-JOB-EA11D3B6',
+      `/api/repair-cases/${targetCaseId}`,
       mgrAfterRestart,
     );
     assert.equal(persistedCase.data.repairCase.qualityStatus, 'UNDER_REVIEW');

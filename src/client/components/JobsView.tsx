@@ -13,6 +13,7 @@ import type {
   JobStage,
   JobTab,
   PublicUser,
+  ResolvedReportBranding,
 } from '../../shared/types';
 
 function recommendedTabForStage(stage: JobStage): JobTab {
@@ -63,6 +64,7 @@ interface JobsViewProps {
   demoAccounts?: DemoAccountSummary[];
   switchingRole?: boolean;
   onSwitchDemoRole?: (username: string, targetJobTab?: JobTab) => Promise<void>;
+  effectiveBranding?: ResolvedReportBranding | null;
   jobs: JobListItem[];
   templates: EvidenceTemplate[];
   inventory: InventoryItem[];
@@ -83,6 +85,7 @@ export function JobsView({
   demoAccounts = [],
   switchingRole = false,
   onSwitchDemoRole,
+  effectiveBranding = null,
   jobs,
   templates,
   inventory,
@@ -108,6 +111,7 @@ export function JobsView({
         demoAccounts={demoAccounts}
         switchingRole={switchingRole}
         onSwitchDemoRole={onSwitchDemoRole}
+        effectiveBranding={effectiveBranding}
         activeTab={selectedJobTab}
         onSelectTab={onSelectJobTab}
         templates={templates}

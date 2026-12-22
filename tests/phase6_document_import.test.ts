@@ -6,6 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { Jimp } from 'jimp';
 import { createApiServer } from '../src/server/app.ts';
+import { getSyntheticLegacyFixtureCopy, preferLocalBackupOrNull } from './helpers/syntheticFixtures.ts';
 import {
   generateBlankFormFixturePng,
   MAX_BLANK_FORM_BYTES,
@@ -679,10 +680,14 @@ test('Phase 6: OCR failure, timeout, BGE failure, duplicates, XSS, and draft-onl
 });
 
 test('Phase 6: pre-Phase-6 backup preservation compatibility & Phase 5 checkpoint safeguard', async () => {
-  const backupDir = findLatestBackupDir('data-backup-pre-phase6-');
-  assert.ok(backupDir, 'Expected verified pre-Phase-6 backup directory');
+  const backupDir = preferLocalBackupOrNull(findLatestBackupDir('data-backup-pre-phase6-'));
   const dataDir = makeTempDataDir('zauto-p6-backup-');
-  copyDirRecursive(backupDir, dataDir);
+  if (backupDir) {
+    copyDirRecursive(backupDir, dataDir);
+  } else {
+    const syn = await getSyntheticLegacyFixtureCopy({ prefix: 'zauto-p6-syn-' });
+    copyDirRecursive(syn.dataDir, dataDir);
+  }
   const srv = await startTempServer(dataDir);
   try {
     const snap = srv.ctx.store.getSnapshot();

@@ -18,6 +18,7 @@ import {
   StatusBadge,
   TechnicalDetails,
 } from '../ui/components';
+import { AuthorizedLogoPreview } from '../ui/BrandingLogo';
 import {
   formatPaymentMethodLabel,
   formatRecurringStatusLabel,
@@ -49,6 +50,7 @@ interface BillingAndReleasePanelProps {
   demoAccounts?: DemoAccountSummary[];
   switchingRole?: boolean;
   onSwitchDemoRole?: (username: string, targetJobTab?: JobTab) => Promise<void>;
+  effectiveBranding?: import('../../shared/types').ResolvedReportBranding | null;
   onJobUpdated: (updated: JobDetailResponse, notice: string, meta?: JobUpdateMeta) => void;
   onStartFollowUpBooking?: (prefill: import('../../shared/types').FollowUpBookingPrefill) => void;
 }
@@ -77,6 +79,7 @@ export function BillingAndReleasePanel({
   demoAccounts = [],
   switchingRole = false,
   onSwitchDemoRole,
+  effectiveBranding = null,
   onJobUpdated,
   onStartFollowUpBooking,
 }: BillingAndReleasePanelProps) {
@@ -379,7 +382,11 @@ export function BillingAndReleasePanel({
         <div id="section-invoice" className="lg:col-span-7 scroll-mt-20">
           <SectionCard
             title="Billing & Invoice"
-          subtitle="Calculated in exact integer paise from the approved estimate"
+          subtitle={
+            effectiveBranding
+              ? `${effectiveBranding.config.displayWorkshopName}${effectiveBranding.config.contactPhone ? ` · ${effectiveBranding.config.contactPhone}` : ''} · Calculated in exact integer paise`
+              : 'Calculated in exact integer paise from the approved estimate'
+          }
           headerRight={
             invoice ? (
               <StatusBadge

@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   AlertTriangle,
   ArrowDown,
@@ -6,17 +7,23 @@ import {
   CheckCircle2,
   Eye,
   FileText,
+  Globe,
   History,
   Image as ImageIcon,
   Lock,
+  Mail,
+  MapPin,
   Palette,
+  Phone,
   Plus,
+  Printer,
   RotateCcw,
   Save,
   Trash2,
   Upload,
 } from 'lucide-react';
 import { api, ApiError } from '../api';
+import { AuthorizedLogoPreview } from '../ui/BrandingLogo';
 import {
   FIXED_HEADER_SECTION_ID,
   resolveEffectiveReportLayout,
@@ -41,6 +48,7 @@ interface ReportDesignerPanelProps {
   user: PublicUser;
   branches: Array<{ id: string; name: string }>;
   serviceTypes: string[];
+  onBrandingUpdated?: () => void;
 }
 
 type SubTab = 'branding' | 'templates';
@@ -57,63 +65,10 @@ const LAYOUT_OPTIONS: Array<{ value: ReportLayoutPreset; label: string; desc: st
   { value: 'CLASSIC_BORDERED', label: 'Classic Bordered', desc: 'Framed outer border with formal header.' },
 ];
 
-function AuthorizedLogoPreview({
-  assetId,
-  alt,
-  className,
-}: {
-  assetId: string | null;
-  alt: string;
-  className?: string;
-}) {
-  const [url, setUrl] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!assetId) {
-      setUrl(null);
-      setError(null);
-      return;
-    }
-    let active = true;
-    let objectUrl: string | null = null;
-    setError(null);
-    api
-      .fetchBrandingAssetBlob(assetId)
-      .then(({ blob }) => {
-        if (!active) return;
-        objectUrl = URL.createObjectURL(blob);
-        setUrl(objectUrl);
-      })
-      .catch((err) => {
-        if (!active) return;
-        setUrl(null);
-        setError(err instanceof Error ? err.message : 'Logo unavailable');
-      });
-    return () => {
-      active = false;
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
-    };
-  }, [assetId]);
-
-  if (!assetId) return null;
-  if (error) {
-    return (
-      <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded px-2 py-1">
-        <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-        <span>Logo unavailable</span>
-      </div>
-    );
-  }
-  if (!url) {
-    return <div className="w-10 h-10 bg-slate-100 rounded border border-slate-200 animate-pulse" />;
-  }
-  return <img src={url} alt={alt} className={className ?? 'h-10 w-auto max-w-[140px] object-contain'} />;
-}
-
 export const ReportDesignerPanel: React.FC<ReportDesignerPanelProps> = ({
   branches,
   serviceTypes,
+  onBrandingUpdated,
 }) => {
   const [overview, setOverview] = useState<ReportDesignerOverviewResponse | null>(null);
   const [loading, setLoading] = useState(true);
@@ -139,6 +94,45 @@ export const ReportDesignerPanel: React.FC<ReportDesignerPanelProps> = ({
   const [templateForm, setTemplateForm] = useState<WorkshopReportTemplateContent | null>(null);
   const [templateChangeSummary, setTemplateChangeSummary] = useState('');
   const [showPreview, setShowPreview] = useState(true);
+  const [previewLogoUrl, setPreviewLogoUrl] = useState<string | null>(null);
+
+  const activePreviewLogoAssetId =
+    brandingForm?.logoAssetId ?? overview?.defaultBranding.logoAssetId ?? null;
+
+  useEffect(() => {
+    if (!activePreviewLogoAssetId) {
+      setPreviewLogoUrl(null);
+      return;
+    }
+    let active = true;
+    let objectUrl: string | null = null;
+    api
+      .fetchBrandingAssetBlob(activePreviewLogoAssetId)
+      .then(({ blob }) => {
+        if (!active) return;
+        objectUrl = URL.createObjectURL(blob);
+        setPreviewLogoUrl(objectUrl);
+      })
+      .catch(() => {
+        if (!active) return;
+        setPreviewLogoUrl(null);
+      });
+    return () => {
+      active = false;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [activePreviewLogoAssetId]);
+
+  useEffect(() => {
+    if (subTab === 'templates' && templateForm) {
+      document.body.classList.add('report-preview-print-active');
+      return () => {
+        document.body.classList.remove('report-preview-print-active');
+      };
+    }
+    document.body.classList.remove('report-preview-print-active');
+    return undefined;
+  }, [subTab, templateForm]);
 
   const loadOverview = useCallback(async () => {
     setLoading(true);
@@ -148,7 +142,45 @@ export const ReportDesignerPanel: React.FC<ReportDesignerPanelProps> = ({
       const defaultBranch = res.manageableBranchIds[0] ?? branches[0]?.id ?? '';
       setBrandingBranchId((prev) => prev || defaultBranch);
       setTemplateBranchId((prev) => prev || defaultBranch);
-      setBrandingForm((prev) => prev ?? res.defaultBranding);
+      const preferredBranding =
+        res.brandingSeries.find((s) => s.activePublishedVersionId && s.draft) ??
+        res.brandingSeries.find((s) => s.draft) ??
+        null;
+      setSelectedBrandingId((prev) => {
+        if (prev && res.brandingSeries.some((s) => s.id === prev)) return prev;
+        return preferredBranding?.id ?? null;
+      });
+      setBrandingForm((prev) => {
+        if (prev) return prev;
+        if (preferredBranding?.draft) {
+          return {
+            displayWorkshopName: preferredBranding.draft.displayWorkshopName,
+            tagline: preferredBranding.draft.tagline ?? '',
+            website: preferredBranding.draft.website ?? '',
+            contactPhone: preferredBranding.draft.contactPhone,
+            contactEmail: preferredBranding.draft.contactEmail,
+            addressText: preferredBranding.draft.addressText,
+            registrationNote: preferredBranding.draft.registrationNote,
+            logoAssetId: preferredBranding.draft.logoAssetId,
+            primaryColor: preferredBranding.draft.primaryColor,
+            secondaryColor: preferredBranding.draft.secondaryColor,
+            typographyPreset: preferredBranding.draft.typographyPreset,
+            layoutPreset: preferredBranding.draft.layoutPreset,
+            headerNote: preferredBranding.draft.headerNote,
+            footerNote: preferredBranding.draft.footerNote,
+            customerInstructions: preferredBranding.draft.customerInstructions,
+            warrantyNotes: preferredBranding.draft.warrantyNotes,
+          };
+        }
+        return res.defaultBranding;
+      });
+      if (preferredBranding && !brandingName) {
+        setBrandingName(preferredBranding.draft?.name ?? preferredBranding.name);
+        setBrandingScope(preferredBranding.scopeType);
+        if (preferredBranding.branchId) {
+          setBrandingBranchId(preferredBranding.branchId);
+        }
+      }
       setTemplateForm((prev) => prev ?? res.defaultTemplate);
     } catch (err) {
       setNotice({
@@ -207,6 +239,8 @@ export const ReportDesignerPanel: React.FC<ReportDesignerPanelProps> = ({
     if (series.draft) {
       setBrandingForm({
         displayWorkshopName: series.draft.displayWorkshopName,
+        tagline: series.draft.tagline ?? '',
+        website: series.draft.website ?? '',
         contactPhone: series.draft.contactPhone,
         contactEmail: series.draft.contactEmail,
         addressText: series.draft.addressText,
@@ -363,6 +397,7 @@ export const ReportDesignerPanel: React.FC<ReportDesignerPanelProps> = ({
       });
       await loadOverview();
       setSelectedBrandingId(published.series.id);
+      onBrandingUpdated?.();
       setNotice({
         kind: 'success',
         text: `Published branding "${published.version.name}" v${published.version.versionNumber}. Future delivered reports will pin this version.`,
@@ -388,6 +423,7 @@ export const ReportDesignerPanel: React.FC<ReportDesignerPanelProps> = ({
       });
       await loadOverview();
       selectBrandingSeries(res.series);
+      onBrandingUpdated?.();
       setNotice({
         kind: 'success',
         text: `Restored v${versionNumber} as new immutable version v${res.version.versionNumber}.`,
@@ -579,6 +615,150 @@ export const ReportDesignerPanel: React.FC<ReportDesignerPanelProps> = ({
   );
   const previewFontClass = previewLayout.branding.typographyClass;
   const orderedSections = previewLayout.allSections;
+
+  const renderA4PreviewSheet = (forPrint: boolean) => (
+    <div
+      className={`bg-white text-[#0F172A] ${previewFontClass} ${
+        forPrint
+          ? previewBranding.layoutPreset === 'CLASSIC_BORDERED'
+            ? 'border-2 border-[#0F172A]'
+            : ''
+          : `shadow-sm rounded-lg overflow-hidden ${
+              previewBranding.layoutPreset === 'CLASSIC_BORDERED'
+                ? 'border-2 border-[#0F172A]'
+                : 'border border-[#CBD5E1]'
+            }`
+      } ${previewBranding.layoutPreset === 'COMPACT_A4' ? 'text-[10.5px]' : 'text-[11.5px]'}`}
+    >
+      <div
+        className="passport-page-break-avoid px-4 py-3 text-white flex items-center justify-between gap-3"
+        style={{ backgroundColor: previewBranding.primaryColor }}
+      >
+        <div className="min-w-0">
+          <div className="font-bold text-[13px] truncate">
+            {previewBranding.displayWorkshopName || 'Z Auto Workshop'}
+          </div>
+          {previewBranding.tagline && (
+            <div className="text-[10px] opacity-90 truncate">
+              {previewBranding.tagline}
+            </div>
+          )}
+          <div className="text-[10.5px] opacity-90 truncate">
+            {previewBranding.headerNote || 'Digital Repair Passport'}
+          </div>
+        </div>
+        {previewBranding.logoAssetId && (
+          <div className="bg-white/95 rounded p-1 shrink-0">
+            {previewLogoUrl ? (
+              <img
+                src={previewLogoUrl}
+                alt="Preview workshop logo"
+                className="h-7 w-auto max-w-[76px] object-contain"
+              />
+            ) : (
+              <AuthorizedLogoPreview
+                assetId={previewBranding.logoAssetId}
+                alt="Preview workshop logo"
+                className="h-7 w-auto max-w-[76px] object-contain"
+              />
+            )}
+          </div>
+        )}
+      </div>
+
+      {(previewBranding.contactPhone ||
+        previewBranding.contactEmail ||
+        previewBranding.website ||
+        previewBranding.addressText ||
+        previewBranding.registrationNote) && (
+        <div className="passport-page-break-avoid px-4 py-1.5 bg-slate-50 border-b border-slate-200 text-[10px] text-[#475569] flex flex-wrap gap-x-3 gap-y-0.5">
+          {previewBranding.contactPhone && <span>{previewBranding.contactPhone}</span>}
+          {previewBranding.contactEmail && <span>{previewBranding.contactEmail}</span>}
+          {previewBranding.website && <span>{previewBranding.website}</span>}
+          {previewBranding.addressText && <span>{previewBranding.addressText}</span>}
+          {previewBranding.registrationNote && (
+            <span>{previewBranding.registrationNote}</span>
+          )}
+        </div>
+      )}
+
+      <div className={previewLayout.branding.layoutPreset === 'COMPACT_A4' ? 'p-3 space-y-1.5' : 'p-4 space-y-2.5'}>
+        <div className="passport-page-break-avoid text-[10px] text-[#64748B] border-b border-slate-200 pb-1.5 flex flex-wrap items-center justify-between gap-1">
+          <span>Layout preview only. Actual issued reports display frozen verified job data; missing fields show &ldquo;Not recorded&rdquo;.</span>
+          <span className="font-mono">
+            Photos: {previewLayout.photoPresentation === 'COMPACT_LIST' ? 'Compact' : '2-Col'} · Checklists: {previewLayout.checklistPresentation === 'COMPACT' ? 'Compact' : 'Table'} · SKUs: {previewLayout.showPartSkusToCustomer ? 'Shown' : 'Hidden'}
+          </span>
+        </div>
+        <div
+          className="passport-page-break-avoid border border-slate-300 bg-slate-50 rounded px-2.5 py-1.5"
+          data-preview-section={forPrint ? undefined : previewLayout.headerSection.sectionId}
+        >
+          <div
+            className="font-bold text-[11px] flex items-center justify-between gap-2"
+            style={{ color: previewLayout.branding.secondaryColor }}
+          >
+            <span>{previewLayout.headerSection.displayLabel}</span>
+            <span className="text-[9.5px] font-semibold text-[#475569]">
+              Protected &middot; Header Band
+            </span>
+          </div>
+          <div className="text-[10.5px] text-[#64748B] mt-0.5">Not recorded</div>
+        </div>
+        {previewLayout.orderedBodySections.map((sec) => (
+          <div
+            key={sec.sectionId}
+            data-preview-section={forPrint ? undefined : sec.sectionId}
+            className="passport-page-break-avoid border border-slate-200 rounded px-2.5 py-1.5"
+          >
+            <div
+              className="font-bold text-[11px] flex items-center justify-between gap-2"
+              style={{ color: previewLayout.branding.secondaryColor }}
+            >
+              <span>{sec.displayLabel}</span>
+              {sec.protected && (
+                <span className="text-[9.5px] font-semibold text-[#475569]">
+                  Protected
+                </span>
+              )}
+            </div>
+            <div className="text-[10.5px] text-[#64748B] mt-0.5">
+              {sec.sectionId === 'customer_instructions' &&
+              (previewBranding.customerInstructions || previewBranding.warrantyNotes) ? (
+                <div className="space-y-0.5 text-[#334155]">
+                  {previewBranding.customerInstructions && (
+                    <div>{previewBranding.customerInstructions}</div>
+                  )}
+                  {previewBranding.warrantyNotes && (
+                    <div>Warranty: {previewBranding.warrantyNotes}</div>
+                  )}
+                </div>
+              ) : sec.sectionId === 'custom_fields' ? (
+                templateForm && templateForm.selectedCustomFieldIds.length > 0 ? (
+                  <span>
+                    {templateForm.selectedCustomFieldIds.length} opt-in field(s) selected — Not recorded in preview
+                  </span>
+                ) : (
+                  <span>No opt-in custom fields selected</span>
+                )
+              ) : sec.sectionId === 'intake_photos' ? (
+                <span>
+                  {previewLayout.includeApprovedIntakePhotos
+                    ? `Approved intake photos (${previewLayout.photoPresentation === 'COMPACT_LIST' ? 'compact list' : '2-column grid'})`
+                    : 'Excluded (enable intake photo toggle below to show)'}
+                </span>
+              ) : (
+                <span>Not recorded</span>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="passport-page-break-avoid px-4 py-2 bg-slate-50 border-t border-slate-200 text-[9.5px] text-[#64748B]">
+        {previewBranding.footerNote || 'Generated from verified workshop records.'}
+      </div>
+    </div>
+  );
 
   return (
     <div className="space-y-4">
@@ -826,6 +1006,34 @@ export const ReportDesignerPanel: React.FC<ReportDesignerPanelProps> = ({
                   onChange={(e) =>
                     setBrandingForm({ ...brandingForm, displayWorkshopName: e.target.value })
                   }
+                  className="w-full h-9 px-3 rounded-lg border border-[#CBD5E1] text-[13px]"
+                />
+              </div>
+              <div>
+                <label className="block text-[11.5px] font-semibold text-[#334155] mb-1">
+                  Tagline
+                </label>
+                <input
+                  type="text"
+                  value={brandingForm.tagline ?? ''}
+                  onChange={(e) =>
+                    setBrandingForm({ ...brandingForm, tagline: e.target.value })
+                  }
+                  placeholder="e.g., Precision Automotive Care & Diagnostics"
+                  className="w-full h-9 px-3 rounded-lg border border-[#CBD5E1] text-[13px]"
+                />
+              </div>
+              <div>
+                <label className="block text-[11.5px] font-semibold text-[#334155] mb-1">
+                  Website
+                </label>
+                <input
+                  type="text"
+                  value={brandingForm.website ?? ''}
+                  onChange={(e) =>
+                    setBrandingForm({ ...brandingForm, website: e.target.value })
+                  }
+                  placeholder="https://www.yourworkshop.com"
                   className="w-full h-9 px-3 rounded-lg border border-[#CBD5E1] text-[13px]"
                 />
               </div>
@@ -1128,6 +1336,77 @@ export const ReportDesignerPanel: React.FC<ReportDesignerPanelProps> = ({
                 />
               </div>
             )}
+
+            {/* Immediate Workshop Profile Live Preview */}
+            <div className="border-t border-[#E2E8F0] pt-4 space-y-2">
+              <div className="flex items-center justify-between text-[12px] font-semibold text-[#334155]">
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#155EEF]" />
+                  <span>Live Workshop Profile Preview</span>
+                </span>
+                <span className="text-[11px] text-[#64748B]">
+                  Updates immediately as you type · Publish to apply app-wide
+                </span>
+              </div>
+              <div className="rounded-xl border border-[#CBD5E1] bg-slate-50/60 overflow-hidden">
+                <div
+                  className="h-1.5 w-full"
+                  style={{ backgroundColor: brandingForm.primaryColor }}
+                />
+                <div className="p-4 flex flex-wrap items-start justify-between gap-4 bg-white">
+                  <div className="flex items-start gap-3 min-w-0">
+                    {brandingForm.logoAssetId && (
+                      <div className="p-1.5 border border-[#DCE4EE] rounded-lg bg-slate-50 shrink-0">
+                        <AuthorizedLogoPreview
+                          assetId={brandingForm.logoAssetId}
+                          alt={brandingForm.displayWorkshopName || 'Workshop logo'}
+                          className="h-10 w-auto max-w-[100px] object-contain"
+                        />
+                      </div>
+                    )}
+                    <div className="min-w-0 space-y-1">
+                      <div className="text-[16px] font-bold text-[#0B1930] truncate">
+                        {brandingForm.displayWorkshopName || 'Z Auto Workshop'}
+                      </div>
+                      {brandingForm.tagline && (
+                        <div className="text-[12.5px] text-[#475569]">{brandingForm.tagline}</div>
+                      )}
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-[12px] text-[#475569]">
+                        {brandingForm.contactPhone && (
+                          <span className="inline-flex items-center gap-1">
+                            <Phone className="w-3.5 h-3.5 text-[#64748B]" />
+                            {brandingForm.contactPhone}
+                          </span>
+                        )}
+                        {brandingForm.contactEmail && (
+                          <span className="inline-flex items-center gap-1">
+                            <Mail className="w-3.5 h-3.5 text-[#64748B]" />
+                            {brandingForm.contactEmail}
+                          </span>
+                        )}
+                        {brandingForm.website && (
+                          <span className="inline-flex items-center gap-1">
+                            <Globe className="w-3.5 h-3.5 text-[#64748B]" />
+                            {brandingForm.website}
+                          </span>
+                        )}
+                        {brandingForm.addressText && (
+                          <span className="inline-flex items-center gap-1">
+                            <MapPin className="w-3.5 h-3.5 text-[#64748B]" />
+                            {brandingForm.addressText}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  {brandingForm.registrationNote && (
+                    <span className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-100 text-[#334155]">
+                      {brandingForm.registrationNote}
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       )}
@@ -1226,14 +1505,24 @@ export const ReportDesignerPanel: React.FC<ReportDesignerPanelProps> = ({
                   Protected facts (vehicle, evidence, QC, billing) cannot be disabled or altered.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setShowPreview((p) => !p)}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[12px] font-semibold rounded-lg border border-[#DCE4EE] text-[#334155] hover:bg-slate-50"
-              >
-                <Eye className="w-3.5 h-3.5" />
-                {showPreview ? 'Hide Preview' : 'Show Preview'}
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[12px] font-semibold rounded-lg border border-[#DCE4EE] text-[#334155] hover:bg-slate-50"
+                >
+                  <Printer className="w-3.5 h-3.5" />
+                  Print / Save as PDF
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowPreview((p) => !p)}
+                  className="xl:hidden inline-flex items-center gap-1 px-2.5 py-1.5 text-[12px] font-semibold rounded-lg border border-[#DCE4EE] text-[#334155] hover:bg-slate-50"
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  {showPreview ? 'Editor' : 'Preview'}
+                </button>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1523,137 +1812,20 @@ export const ReportDesignerPanel: React.FC<ReportDesignerPanelProps> = ({
           </div>
 
           {/* Right live A4 preview (uses honest "Not recorded" placeholders, NEVER fabricated facts) */}
-          {showPreview && (
-            <div className="xl:col-span-4 bg-slate-100 border border-[#CBD5E1] rounded-xl p-4 space-y-2">
+          <div className={`${showPreview ? 'block' : 'hidden xl:block'} xl:col-span-4 xl:sticky xl:top-20 self-start bg-slate-100 border border-[#CBD5E1] rounded-xl p-4 space-y-2`}>
               <div className="flex items-center justify-between text-[11.5px] font-semibold text-[#475569]">
                 <span>A4 Customer Report Preview</span>
                 <span>{previewBranding.layoutPreset.replace(/_/g, ' ')}</span>
               </div>
-              <div
-                className={`bg-white shadow-sm rounded-lg overflow-hidden text-[#0F172A] ${previewFontClass} ${
-                  previewBranding.layoutPreset === 'CLASSIC_BORDERED'
-                    ? 'border-2 border-[#0F172A]'
-                    : 'border border-[#CBD5E1]'
-                } ${previewBranding.layoutPreset === 'COMPACT_A4' ? 'text-[10.5px]' : 'text-[11.5px]'}`}
-              >
-                <div
-                  className="px-4 py-3 text-white flex items-center justify-between gap-3"
-                  style={{ backgroundColor: previewBranding.primaryColor }}
-                >
-                  <div className="min-w-0">
-                    <div className="font-bold text-[13px] truncate">
-                      {previewBranding.displayWorkshopName || 'Z Auto Workshop'}
-                    </div>
-                    <div className="text-[10.5px] opacity-90 truncate">
-                      {previewBranding.headerNote || 'Digital Repair Passport'}
-                    </div>
-                  </div>
-                  {previewBranding.logoAssetId && (
-                    <div className="bg-white/95 rounded p-1 shrink-0">
-                      <AuthorizedLogoPreview
-                        assetId={previewBranding.logoAssetId}
-                        alt="Preview workshop logo"
-                        className="h-7 w-auto max-w-[76px] object-contain"
-                      />
-                    </div>
-                  )}
-                </div>
-
-                {(previewBranding.contactPhone ||
-                  previewBranding.contactEmail ||
-                  previewBranding.addressText ||
-                  previewBranding.registrationNote) && (
-                  <div className="px-4 py-1.5 bg-slate-50 border-b border-slate-200 text-[10px] text-[#475569] flex flex-wrap gap-x-3 gap-y-0.5">
-                    {previewBranding.contactPhone && <span>{previewBranding.contactPhone}</span>}
-                    {previewBranding.contactEmail && <span>{previewBranding.contactEmail}</span>}
-                    {previewBranding.addressText && <span>{previewBranding.addressText}</span>}
-                    {previewBranding.registrationNote && (
-                      <span>{previewBranding.registrationNote}</span>
-                    )}
-                  </div>
-                )}
-
-                <div className={previewLayout.branding.layoutPreset === 'COMPACT_A4' ? 'p-3 space-y-1.5' : 'p-4 space-y-2.5'}>
-                  <div className="text-[10px] text-[#64748B] border-b border-slate-200 pb-1.5 flex flex-wrap items-center justify-between gap-1">
-                    <span>Layout preview only. Actual issued reports display frozen verified job data; missing fields show &ldquo;Not recorded&rdquo;.</span>
-                    <span className="font-mono">
-                      Photos: {previewLayout.photoPresentation === 'COMPACT_LIST' ? 'Compact' : '2-Col'} · Checklists: {previewLayout.checklistPresentation === 'COMPACT' ? 'Compact' : 'Table'} · SKUs: {previewLayout.showPartSkusToCustomer ? 'Shown' : 'Hidden'}
-                    </span>
-                  </div>
-                  <div
-                    className="border border-slate-300 bg-slate-50 rounded px-2.5 py-1.5"
-                    data-preview-section={previewLayout.headerSection.sectionId}
-                  >
-                    <div
-                      className="font-bold text-[11px] flex items-center justify-between gap-2"
-                      style={{ color: previewLayout.branding.secondaryColor }}
-                    >
-                      <span>{previewLayout.headerSection.displayLabel}</span>
-                      <span className="text-[9.5px] font-semibold text-[#475569]">
-                        Protected &middot; Header Band
-                      </span>
-                    </div>
-                    <div className="text-[10.5px] text-[#64748B] mt-0.5">Not recorded</div>
-                  </div>
-                  {previewLayout.orderedBodySections.map((sec) => {
-                    return (
-                      <div
-                        key={sec.sectionId}
-                        data-preview-section={sec.sectionId}
-                        className="border border-slate-200 rounded px-2.5 py-1.5"
-                      >
-                        <div
-                          className="font-bold text-[11px] flex items-center justify-between gap-2"
-                          style={{ color: previewLayout.branding.secondaryColor }}
-                        >
-                          <span>{sec.displayLabel}</span>
-                          {sec.protected && (
-                            <span className="text-[9.5px] font-semibold text-[#475569]">
-                              Protected
-                            </span>
-                          )}
-                        </div>
-                        <div className="text-[10.5px] text-[#64748B] mt-0.5">
-                          {sec.sectionId === 'customer_instructions' &&
-                          (previewBranding.customerInstructions || previewBranding.warrantyNotes) ? (
-                            <div className="space-y-0.5 text-[#334155]">
-                              {previewBranding.customerInstructions && (
-                                <div>{previewBranding.customerInstructions}</div>
-                              )}
-                              {previewBranding.warrantyNotes && (
-                                <div>Warranty: {previewBranding.warrantyNotes}</div>
-                              )}
-                            </div>
-                          ) : sec.sectionId === 'custom_fields' ? (
-                            templateForm.selectedCustomFieldIds.length > 0 ? (
-                              <span>
-                                {templateForm.selectedCustomFieldIds.length} opt-in field(s) selected — Not recorded in preview
-                              </span>
-                            ) : (
-                              <span>No opt-in custom fields selected</span>
-                            )
-                          ) : sec.sectionId === 'intake_photos' ? (
-                            <span>
-                              {previewLayout.includeApprovedIntakePhotos
-                                ? `Approved intake photos (${previewLayout.photoPresentation === 'COMPACT_LIST' ? 'compact list' : '2-column grid'})`
-                                : 'Excluded (enable intake photo toggle below to show)'}
-                            </span>
-                          ) : (
-                            <span>Not recorded</span>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <div className="px-4 py-2 bg-slate-50 border-t border-slate-200 text-[9.5px] text-[#64748B]">
-                  {previewBranding.footerNote ||
-                    'Generated from verified workshop records.'}
-                </div>
-              </div>
+              {renderA4PreviewSheet(false)}
             </div>
-          )}
+          {typeof document !== 'undefined' &&
+            createPortal(
+              <div className="report-designer-print-portal hidden" aria-hidden="true">
+                {renderA4PreviewSheet(true)}
+              </div>,
+              document.body,
+            )}
         </div>
       )}
     </div>

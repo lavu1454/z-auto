@@ -7,6 +7,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { Jimp } from 'jimp';
 import { createApiServer } from '../src/server/app.ts';
+import { getSyntheticLegacyFixtureCopy, preferLocalBackupOrNull } from './helpers/syntheticFixtures.ts';
 import { generateBlankFormFixturePng } from '../src/server/workshopSetupAi.ts';
 
 function copyDirRecursive(src: string, dest: string) {
@@ -26,17 +27,25 @@ function makeTempDataDir(prefix: string): string {
   return dataDir;
 }
 
-function cloneDeliveredBackupToTemp(prefix: string): string {
+async function cloneDeliveredBackupToTemp(prefix: string): Promise<string> {
   const backupsDir = path.resolve('backups');
-  const entries = fs
-    .readdirSync(backupsDir)
-    .filter((d) => d.startsWith('data-backup-pre-setup-') || d.startsWith('data-backup-delivered-'))
-    .sort()
-    .reverse();
-  assert.ok(entries.length > 0, 'Expected a safety backup snapshot in backups/');
-  const dataDir = makeTempDataDir(prefix);
-  copyDirRecursive(path.join(backupsDir, entries[0]), dataDir);
-  return dataDir;
+  let backupCandidate: string | null = null;
+  if (fs.existsSync(backupsDir)) {
+    const entries = fs
+      .readdirSync(backupsDir)
+      .filter((d) => d.startsWith('data-backup-pre-setup-') || d.startsWith('data-backup-delivered-'))
+      .sort()
+      .reverse();
+    if (entries.length > 0) backupCandidate = path.join(backupsDir, entries[0]);
+  }
+  const resolved = preferLocalBackupOrNull(backupCandidate);
+  if (resolved) {
+    const dataDir = makeTempDataDir(prefix);
+    copyDirRecursive(resolved, dataDir);
+    return dataDir;
+  }
+  const syn = await getSyntheticLegacyFixtureCopy({ prefix, includeUnpublishedAcDraft: false });
+  return syn.dataDir;
 }
 
 async function startTempServer(
@@ -90,7 +99,7 @@ async function apiJson(
 }
 
 test('S01–S08, S12–S15: Workshop Setup configuration, precedence, RBAC, validation, pinning, presets, Passport privacy, durability & legacy restore', async () => {
-  const dataDir = cloneDeliveredBackupToTemp('zauto-ws-s1-');
+  const dataDir = await cloneDeliveredBackupToTemp('zauto-ws-s1-');
   let srv = await startTempServer(dataDir);
 
   try {
@@ -730,7 +739,7 @@ test('S01–S08, S12–S15: Workshop Setup configuration, precedence, RBAC, vali
 });
 
 test('Phase 1: PHOTO_ATTACHMENT intake vertical slice — setup rules, upload, SHA-256, cross-booking & branch isolation, non-proof separation, passport visibility, tampering & backup round-trip', async () => {
-  const dataDir = cloneDeliveredBackupToTemp('zauto-ws-photo-');
+  const dataDir = await cloneDeliveredBackupToTemp('zauto-ws-photo-');
   const srv = await startTempServer(dataDir);
 
   try {

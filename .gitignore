@@ -1,20 +1,53 @@
+# Dependencies
 node_modules/
+
+# Build outputs & caches
 dist/
 build/
 coverage/
-.DS_Store
-*.log
-.env
-.env.local
-.env.production
-!.env.example
-data/
-backups/
 .cache/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+firebase-applet-config.json
+*service-account*.json
+*credentials*.json
+
+# Private runtime customer data, uploaded evidence & backups
+data/
+evidence/
+uploads/
+backups/
+state.json
+state.json.bak
+sessions.json
 zauto-*.zip
+*.zip
+*.tar.gz
 *.tgz
 *.sqlite
+*.sqlite3
 *.db
-firebase-applet-config.json
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+tmp/
+temp/
+*.tmp
+*.bak
+
+# OS & editor files
+.DS_Store
+Thumbs.db
 .vscode/
 .idea/

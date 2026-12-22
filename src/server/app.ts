@@ -923,6 +923,38 @@ export async function createApiServer(overrides?: {
     res.json(payload);
   });
 
+  // GET /api/branding/effective (single shared tenant/branch-aware branding resolver for all authenticated users)
+  app.get('/api/branding/effective', requireAuth, (req: AuthenticatedRequest, res: Response) => {
+    const snap = store.getSnapshot();
+    const ctx = getTenantCtx(req, snap);
+    const repo = new ScopedWorkshopRepository(snap, ctx);
+    const accessibleBranches = repo.getBranches();
+    const requestedBranch =
+      typeof req.query.branchId === 'string' && req.query.branchId.trim() !== '' && req.query.branchId.trim() !== 'ALL'
+        ? req.query.branchId.trim()
+        : (accessibleBranches[0]?.id ?? ctx.allowedBranchIds[0] ?? 'chennai');
+
+    if (!canUserAccessBranchInCompany(snap, ctx, requestedBranch)) {
+      res.status(403).json({
+        code: 'FORBIDDEN_BRANCH',
+        message: `Access denied for branch ${requestedBranch}`,
+        details: { allowedBranchIds: ctx.allowedBranchIds },
+      });
+      return;
+    }
+
+    const branchName = accessibleBranches.find((b) => b.id === requestedBranch)?.name ?? requestedBranch;
+    const resolved = buildResolvedBrandingResponse(
+      config,
+      snap,
+      requestedBranch,
+      branchName,
+      null,
+      ctx.companyId,
+    );
+    res.json(resolved);
+  });
+
   // --- Customers CRUD ---
   app.get('/api/customers', requireAuth, (req: AuthenticatedRequest, res: Response) => {
     const branchId = typeof req.query.branchId === 'string' ? req.query.branchId.trim() : '';
@@ -8181,6 +8213,8 @@ export async function createApiServer(overrides?: {
           series.activePublishedVersionId = restored.id;
           series.draft = {
             displayWorkshopName: restored.displayWorkshopName,
+            ...(restored.tagline !== undefined ? { tagline: restored.tagline } : {}),
+            ...(restored.website !== undefined ? { website: restored.website } : {}),
             contactPhone: restored.contactPhone,
             contactEmail: restored.contactEmail,
             addressText: restored.addressText,

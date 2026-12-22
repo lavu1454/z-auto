@@ -749,7 +749,7 @@ export function RepairPassportModal({
         </div>
 
         {/* Body */}
-        <div className="p-4 sm:p-6 space-y-5 text-[13px] text-[#0F172A]">
+        <div className="p-4 sm:p-6 print:p-0 space-y-5 text-[13px] text-[#0F172A]">
           {loading && (
             <div className="py-16 text-center space-y-2 text-[#334155]">
               <RefreshCw className="w-6 h-6 animate-spin mx-auto text-[#155EEF]" aria-hidden="true" />
@@ -872,10 +872,10 @@ export function RepairPassportModal({
 
               {/* 1. Printable Header with Pinned Branding */}
               <header
-                className="passport-page-break-avoid border-b-2 pb-4 flex flex-wrap items-start justify-between gap-4"
+                className="passport-page-break-avoid border-b-2 pb-4 flex flex-wrap print:flex-nowrap items-start justify-between gap-4"
                 style={{ borderBottomColor: brandingConfig?.primaryColor ?? '#0B1930' }}
               >
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-3 min-w-0 flex-1">
                   {brandingLogoState?.status === 'loaded' && brandingLogoState.url ? (
                     <img
                       src={brandingLogoState.url}
@@ -905,6 +905,11 @@ export function RepairPassportModal({
                         </span>
                       )}
                     </div>
+                    {brandingConfig?.tagline && (
+                      <div className="text-[11.5px] font-medium text-[#334155] mt-0.5">
+                        {brandingConfig.tagline}
+                      </div>
+                    )}
                     {brandingConfig?.headerNote && (
                       <div className="text-[11.5px] text-[#475569] mt-0.5">
                         {brandingConfig.headerNote}
@@ -922,12 +927,14 @@ export function RepairPassportModal({
                     </p>
                     {(brandingConfig?.contactPhone ||
                       brandingConfig?.contactEmail ||
+                      brandingConfig?.website ||
                       brandingConfig?.addressText ||
                       brandingConfig?.registrationNote) && (
                       <p className="text-[11px] text-[#64748B] mt-0.5">
                         {[
                           brandingConfig.contactPhone,
                           brandingConfig.contactEmail,
+                          brandingConfig.website,
                           brandingConfig.addressText,
                           brandingConfig.registrationNote,
                         ]
@@ -937,7 +944,7 @@ export function RepairPassportModal({
                     )}
                   </div>
                 </div>
-                <div className="text-left sm:text-right text-[12px] text-[#334155] space-y-0.5">
+                <div className="text-left sm:text-right print:text-right text-[12px] text-[#334155] space-y-0.5 shrink-0">
                   <div className="font-medium text-[#0F172A]">
                     {passport.branchName} ({formatBranchName(passport.branchId)})
                   </div>
@@ -1007,6 +1014,10 @@ export function RepairPassportModal({
                       Incomplete Evidence Report — Availability / Integrity Warning
                     </div>
                     <p>
+                      {logoProblem &&
+                        `${passport.branding?.logoIntegrityMessage ?? 'Workshop branding logo is missing or failed integrity verification.'} `}
+                      {passport.reportMeta?.snapshotIntegrityStatus === 'INTEGRITY_MISMATCH' &&
+                        'Issued report snapshot failed SHA-256 integrity verification. '}
                       {previewReadiness.missingIntegrityCount > 0 &&
                         `${previewReadiness.missingIntegrityCount} accepted evidence file(s) are missing or failed live SHA-256 checksum verification. `}
                       {previewReadiness.missingIntakeIntegrityCount > 0 &&

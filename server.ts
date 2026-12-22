@@ -19,7 +19,17 @@ async function main() {
     const distDir = path.resolve(process.cwd(), 'dist');
     if (fs.existsSync(distDir)) {
       app.use(express.static(distDir));
-      app.get('{*path}', (_req, res) => {
+      app.use((req, res, next) => {
+        if (
+          req.method !== 'GET' ||
+          req.path.startsWith('/api/') ||
+          req.path.startsWith('/assets/') ||
+          /\.[a-z0-9]+$/i.test(req.path) ||
+          !req.accepts('html')
+        ) {
+          next();
+          return;
+        }
         res.sendFile(path.join(distDir, 'index.html'));
       });
     }

@@ -2065,6 +2065,8 @@ export const WorkshopBrandingAssetSchema = z.object({
 
 export const WorkshopBrandingContentSchema = z.object({
   displayWorkshopName: z.string().trim().min(2).max(120),
+  tagline: z.string().trim().max(160).optional(),
+  website: z.string().trim().max(200).optional(),
   contactPhone: z.string().trim().max(40).default(''),
   contactEmail: z.string().trim().max(120).default(''),
   addressText: z.string().trim().max(300).default(''),

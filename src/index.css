@@ -73,6 +73,8 @@
 
   html,
   body {
+    height: auto !important;
+    overflow: visible !important;
     background: #FFFFFF !important;
     color: #0F172A !important;
     -webkit-print-color-adjust: exact;
@@ -80,8 +82,16 @@
   }
 
   body.passport-print-active > #root,
-  body.passport-print-active .passport-no-print {
+  body.passport-print-active .passport-no-print,
+  body.report-preview-print-active > #root {
     display: none !important;
+  }
+
+  body.report-preview-print-active .report-designer-print-portal {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   body.passport-print-active .repair-passport-overlay {
@@ -93,18 +103,23 @@
     display: block !important;
   }
 
-  body.passport-print-active .repair-passport-sheet {
+  body.passport-print-active .repair-passport-sheet,
+  body.passport-print-active .repair-passport-print-root {
     max-width: none !important;
     max-height: none !important;
     box-shadow: none !important;
-    border: none !important;
     border-radius: 0 !important;
     overflow: visible !important;
-    padding: 0 !important;
     margin: 0 !important;
   }
 
-  body.passport-print-active .passport-page-break-avoid {
+  body.passport-print-active .repair-passport-sheet {
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  body.passport-print-active .passport-page-break-avoid,
+  body.report-preview-print-active .passport-page-break-avoid {
     break-inside: avoid;
     page-break-inside: avoid;
   }

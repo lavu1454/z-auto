@@ -88,6 +88,7 @@ interface WorkshopSettingsViewProps {
   user: PublicUser;
   branches: Array<{ id: string; name: string }>;
   onOpenBookings: () => void;
+  onBrandingUpdated?: () => void;
 }
 
 type ViewMode = 'library' | 'wizard' | 'import' | 'versions' | 'masters' | 'reports' | 'company';
@@ -206,6 +207,7 @@ export function WorkshopSettingsView({
   user,
   branches,
   onOpenBookings,
+  onBrandingUpdated,
 }: WorkshopSettingsViewProps) {
   const isAuthorized = user.role === 'ADMIN' || user.role === 'MANAGER';
 
@@ -2022,19 +2024,19 @@ export function WorkshopSettingsView({
   return (
     <div className="space-y-5 max-w-7xl">
       {/* Header & Clean Category Navigation */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div className="space-y-3">
         <div className="min-w-0">
           <h1 className="text-[22px] font-semibold text-[#0F172A] tracking-tight flex items-center gap-2">
             <Settings2 className="w-5 h-5 text-[#155EEF] shrink-0" />
             <span>Workshop Settings · Form Library &amp; Visual Editor</span>
           </h1>
           <p className="text-[13px] text-[#475569] mt-0.5">
-            Configure service-specific intake fields, diagnosis fields, conditional rules, checklists,
-            and estimate presets without coding. Published versions apply to future bookings only.
+            Configure workshop branding, service-specific intake fields, diagnosis fields, conditional rules, checklists,
+            and report layouts without coding. Published versions apply to future records only.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-1.5 border-b border-[#DCE4EE] pb-3">
           {(
             [
               ['library', 'Form Library'],
@@ -2982,6 +2984,7 @@ export function WorkshopSettingsView({
           user={user}
           branches={branches}
           serviceTypes={data.serviceTypes.map((st) => st.value)}
+          onBrandingUpdated={onBrandingUpdated}
         />
       )}
 

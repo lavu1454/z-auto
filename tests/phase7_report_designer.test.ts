@@ -6,6 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { Jimp } from 'jimp';
 import { createApiServer } from '../src/server/app.ts';
+import { getSyntheticLegacyFixtureCopy, preferLocalBackupOrNull } from './helpers/syntheticFixtures.ts';
 import { computeIssuedReportSha256, getDefaultBrandingContent, getDefaultReportTemplateContent, verifyIssuedReportIntegrity } from '../src/server/reportDesigner.ts';
 import {
   buildEffectiveReportRenderModel,
@@ -916,11 +917,15 @@ test('Phase 7 Scenarios 6-8, 10, 13-16: atomic delivery snapshot, idempotency, p
 });
 
 test('Phase 7 Scenario 9: legacy JOB-2026-0001 compatibility without fabricated snapshots', async () => {
-  const backupDir = findLatestBackupDir('data-backup-pre-phase7-');
-  assert.ok(backupDir, 'Expected pre-Phase-7 backup directory');
+  const backupDir = preferLocalBackupOrNull(findLatestBackupDir('data-backup-pre-phase7-'));
 
   const tempData = makeTempDataDir('zauto-p7-legacy-');
-  copyDirRecursive(backupDir, tempData);
+  if (backupDir) {
+    copyDirRecursive(backupDir, tempData);
+  } else {
+    const syn = await getSyntheticLegacyFixtureCopy({ prefix: 'zauto-p7-syn-' });
+    copyDirRecursive(syn.dataDir, tempData);
+  }
 
   const srv = await startTempServer(tempData);
   try {

@@ -56,6 +56,8 @@ export const MAX_LOGO_PIXELS = 4_000_000;
 export function getDefaultBrandingContent(branchName?: string): WorkshopBrandingContent {
   return {
     displayWorkshopName: branchName ? `Z Auto — ${branchName}` : 'Z Auto Workshop',
+    tagline: 'Precision Automotive Care & Diagnostics',
+    website: '',
     contactPhone: '',
     contactEmail: '',
     addressText: '',
@@ -87,6 +89,8 @@ export function resolveSafeBrandingAssetPath(config: AppConfig, storedFilename: 
 
 export function validateBrandingContent(content: WorkshopBrandingContent): WorkshopBrandingContent {
   assertSafeSetupText(content.displayWorkshopName, 'Workshop display name');
+  assertSafeSetupText(content.tagline ?? '', 'Tagline');
+  assertSafeSetupText(content.website ?? '', 'Website');
   assertSafeSetupText(content.contactPhone, 'Contact phone');
   assertSafeSetupText(content.contactEmail, 'Contact email');
   assertSafeSetupText(content.addressText, 'Address');
@@ -112,6 +116,8 @@ export function validateBrandingContent(content: WorkshopBrandingContent): Works
 
   return {
     displayWorkshopName: sanitizeSetupText(content.displayWorkshopName),
+    tagline: sanitizeSetupText(content.tagline ?? ''),
+    website: sanitizeSetupText(content.website ?? ''),
     contactPhone: sanitizeSetupText(content.contactPhone),
     contactEmail: sanitizeSetupText(content.contactEmail),
     addressText: sanitizeSetupText(content.addressText),
@@ -438,6 +444,8 @@ export function resolveEffectiveBrandingForBranch(
         versionNumber: version.versionNumber,
         config: {
           displayWorkshopName: version.displayWorkshopName,
+          ...(version.tagline !== undefined ? { tagline: version.tagline } : {}),
+          ...(version.website !== undefined ? { website: version.website } : {}),
           contactPhone: version.contactPhone,
           contactEmail: version.contactEmail,
           addressText: version.addressText,

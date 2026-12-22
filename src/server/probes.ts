@@ -23,8 +23,27 @@ type FeatureExtractor = (
   options?: { pooling?: 'mean' | 'cls' | 'none'; normalize?: boolean },
 ) => Promise<{ data: Float32Array | number[] }>;
 
+export type BgeReadinessStatus = 'IDLE' | 'INITIALIZING' | 'READY' | 'ERROR';
+
+export interface BgeReadinessState {
+  status: BgeReadinessStatus;
+  modelId: string;
+  lastError: string | null;
+  readyAt: string | null;
+}
+
 let cachedExtractorPromise: Promise<FeatureExtractor> | null = null;
 let cachedExtractorDir: string | null = null;
+let bgeReadiness: BgeReadinessState = {
+  status: 'IDLE',
+  modelId: BGE_MODEL_ID,
+  lastError: null,
+  readyAt: null,
+};
+
+export function getBgeReadinessState(): BgeReadinessState {
+  return { ...bgeReadiness };
+}
 
 export async function getBgeExtractor(transformersCacheDir: string): Promise<FeatureExtractor> {
   if (cachedExtractorPromise && cachedExtractorDir === transformersCacheDir) {
@@ -35,9 +54,52 @@ export async function getBgeExtractor(transformersCacheDir: string): Promise<Fea
   transformersEnv.allowLocalModels = true;
 
   cachedExtractorDir = transformersCacheDir;
-  cachedExtractorPromise = pipeline('feature-extraction', BGE_MODEL_ID, {
-    dtype: 'q8',
-  }) as unknown as Promise<FeatureExtractor>;
+  bgeReadiness = {
+    status: 'INITIALIZING',
+    modelId: BGE_MODEL_ID,
+    lastError: null,
+    readyAt: null,
+  };
+
+  const loadPipeline = async (): Promise<FeatureExtractor> => {
+    try {
+      const extractor = (await pipeline('feature-extraction', BGE_MODEL_ID, {
+        dtype: 'q8',
+      })) as unknown as FeatureExtractor;
+      bgeReadiness = {
+        status: 'READY',
+        modelId: BGE_MODEL_ID,
+        lastError: null,
+        readyAt: new Date().toISOString(),
+      };
+      return extractor;
+    } catch (firstErr) {
+      // Retry once for transient warm-up / cache-race errors without fabricating output
+      try {
+        const extractor = (await pipeline('feature-extraction', BGE_MODEL_ID, {
+          dtype: 'q8',
+        })) as unknown as FeatureExtractor;
+        bgeReadiness = {
+          status: 'READY',
+          modelId: BGE_MODEL_ID,
+          lastError: null,
+          readyAt: new Date().toISOString(),
+        };
+        return extractor;
+      } catch (retryErr) {
+        const msg = retryErr instanceof Error ? retryErr.message : String(firstErr);
+        bgeReadiness = {
+          status: 'ERROR',
+          modelId: BGE_MODEL_ID,
+          lastError: msg,
+          readyAt: null,
+        };
+        throw retryErr;
+      }
+    }
+  };
+
+  cachedExtractorPromise = loadPipeline();
 
   try {
     return await cachedExtractorPromise;

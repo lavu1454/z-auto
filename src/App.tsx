@@ -26,6 +26,7 @@ import type {
   JobListItem,
   JobTab,
   PublicUser,
+  ResolvedReportBranding,
   Vehicle,
 } from './shared/types';
 
@@ -142,6 +143,7 @@ export default function App() {
   const [templates, setTemplates] = useState<EvidenceTemplate[]>([]);
   const [inventory, setInventory] = useState<InventoryItem[]>([]);
   const [reservations, setReservations] = useState<InventoryReservation[]>([]);
+  const [effectiveBranding, setEffectiveBranding] = useState<ResolvedReportBranding | null>(null);
 
   const [branchFilter, setBranchFilter] = useState<string>('ALL');
   const [activeRoute, setActiveRoute] = useState<NavRoute>('dashboard');
@@ -209,7 +211,7 @@ export default function App() {
     setDashLoading(true);
     setDashError(null);
     try {
-      const [h, d, cRes, vRes, bRes, jRes, tRes, invRes] = await Promise.all([
+      const [h, d, cRes, vRes, bRes, jRes, tRes, invRes, brandRes] = await Promise.all([
         api.getHealth(),
         api.getDashboard(branch),
         api.getCustomers(branch),
@@ -218,6 +220,7 @@ export default function App() {
         api.getJobs({ branchId: branch }),
         api.getTemplates(),
         api.getInventory(),
+        api.getEffectiveBranding(branch).catch(() => null),
       ]);
       setHealth(h);
       setDashboard(d);
@@ -228,6 +231,7 @@ export default function App() {
       setTemplates(tRes.templates);
       setInventory(invRes.items);
       setReservations(invRes.reservations);
+      if (brandRes) setEffectiveBranding(brandRes);
     } catch (err) {
       if (err instanceof ApiError && err.status === 401) {
         setUser(null);
@@ -434,6 +438,7 @@ export default function App() {
         activeRoute={activeRoute}
         onNavigate={handleNavigate}
         user={user}
+        effectiveBranding={effectiveBranding}
         onLogout={() => void handleLogout()}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
@@ -455,9 +460,10 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => handleNavigate('dashboard')}
-                className="hidden sm:inline font-medium text-[#334155] hover:text-[#0F172A] whitespace-nowrap shrink-0"
+                className="hidden sm:inline font-medium text-[#334155] hover:text-[#0F172A] whitespace-nowrap truncate max-w-[180px]"
+                title={effectiveBranding?.config.displayWorkshopName || 'Z Auto'}
               >
-                Z Auto
+                {effectiveBranding?.config.displayWorkshopName || 'Z Auto'}
               </button>
               <ChevronRight className="hidden sm:inline w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
               <button
@@ -507,7 +513,7 @@ export default function App() {
                   value={user.username}
                   disabled={switchingRole}
                   onChange={(e) => void handleSwitchDemoRole(e.target.value)}
-                  className="w-full min-w-0 max-w-[155px] sm:max-w-[260px] lg:max-w-[340px] px-2.5 sm:px-3 min-h-[38px] text-[12px] sm:text-[13px] font-medium bg-white border border-[#DCE4EE] rounded-lg text-[#0F172A] hover:border-slate-300 disabled:opacity-50 truncate"
+                  className="w-full min-w-0 sm:min-w-[240px] max-w-[180px] sm:max-w-[300px] lg:max-w-[360px] px-2.5 sm:px-3 min-h-[38px] text-[12px] sm:text-[13px] font-medium bg-white border border-[#DCE4EE] rounded-lg text-[#0F172A] hover:border-slate-300 disabled:opacity-50 truncate"
                 >
                   {demoAccounts.map((acct) => (
                     <option key={acct.id} value={acct.username}>
@@ -536,6 +542,7 @@ export default function App() {
               user={user}
               dashboard={dashboard}
               health={health}
+              effectiveBranding={effectiveBranding}
               jobs={jobs}
               branchFilter={branchFilter}
               onBranchFilterChange={setBranchFilter}
@@ -592,6 +599,7 @@ export default function App() {
               demoAccounts={demoAccounts}
               switchingRole={switchingRole}
               onSwitchDemoRole={handleSwitchDemoRole}
+              effectiveBranding={effectiveBranding}
               jobs={jobs}
               templates={templates}
               inventory={inventory}
@@ -636,6 +644,12 @@ export default function App() {
               user={user}
               branches={dashboard?.accessibleBranches ?? []}
               onOpenBookings={() => handleNavigate('bookings')}
+              onBrandingUpdated={() => {
+                void api
+                  .getEffectiveBranding(branchFilter)
+                  .then((b) => setEffectiveBranding(b))
+                  .catch(() => undefined);
+              }}
             />
           )}
         </main>

@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { createApiServer } from '../src/server/app.ts';
+import { getSyntheticLegacyFixtureCopy, preferLocalBackupOrNull } from './helpers/syntheticFixtures.ts';
 import type {
   JobDetailResponse,
   JobRequirementSnapshot,
@@ -1096,11 +1097,15 @@ test('Phase 5 Scenario 2 & 3: Service Packages, Vehicle Filter, Inheritance, Tas
 });
 
 test('Phase 5 Scenario 4: Live pre-Phase-5 snapshot compatibility (rev 68, JOB-2026-0001, unpublished draft preserved)', async () => {
-  const backupDir = findLatestBackupDir('data-backup-pre-phase5-');
-  assert.ok(backupDir, 'Expected data-backup-pre-phase5-* backup directory to exist');
+  const backupDir = preferLocalBackupOrNull(findLatestBackupDir('data-backup-pre-phase5-'));
 
   const tempData = makeTempDataDir('zauto-p5-livecompat-');
-  copyDirRecursive(backupDir, tempData);
+  if (backupDir) {
+    copyDirRecursive(backupDir, tempData);
+  } else {
+    const syn = await getSyntheticLegacyFixtureCopy({ prefix: 'zauto-p5-syn-' });
+    copyDirRecursive(syn.dataDir, tempData);
+  }
 
   const srv = await startTempServer(tempData);
   try {

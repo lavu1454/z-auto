@@ -39,6 +39,7 @@ import {
   TechnicalDetails,
   WorkflowStepper,
 } from '../ui/components';
+import { AuthorizedLogoPreview } from '../ui/BrandingLogo';
 import {
   formatBranchName,
   formatRoleLabel,
@@ -56,6 +57,7 @@ import type {
   PartConsumedEntry,
   PublicUser,
   RepairCase,
+  ResolvedReportBranding,
   SimilarCaseMatch,
   SimilarCasesSearchResponse,
   UserRole,
@@ -89,6 +91,7 @@ interface JobDetailViewProps {
   demoAccounts?: DemoAccountSummary[];
   switchingRole?: boolean;
   onSwitchDemoRole?: (username: string, targetJobTab?: JobTab) => Promise<void>;
+  effectiveBranding?: ResolvedReportBranding | null;
   activeTab?: JobTab;
   onSelectTab?: (tab: JobTab) => void;
   templates: EvidenceTemplate[];
@@ -122,6 +125,7 @@ export function JobDetailView({
   demoAccounts = [],
   switchingRole = false,
   onSwitchDemoRole,
+  effectiveBranding = null,
   activeTab,
   onSelectTab,
   templates,
@@ -1097,6 +1101,21 @@ export function JobDetailView({
           </div>
 
           <div className="text-[13px] text-[#334155] flex flex-wrap items-center gap-x-3 gap-y-1">
+            {effectiveBranding && (
+              <>
+                <span className="inline-flex items-center gap-1.5 font-medium text-[#0F172A]">
+                  {effectiveBranding.config.logoAssetId && (
+                    <AuthorizedLogoPreview
+                      assetId={effectiveBranding.config.logoAssetId}
+                      alt={effectiveBranding.config.displayWorkshopName}
+                      className="h-4 w-auto max-w-[40px] object-contain"
+                    />
+                  )}
+                  <span>{effectiveBranding.config.displayWorkshopName}</span>
+                </span>
+                <span aria-hidden="true">·</span>
+              </>
+            )}
             <span>
               Customer: <strong className="font-medium text-[#0F172A]">{customer.name}</strong>
             </span>
@@ -2953,6 +2972,7 @@ export function JobDetailView({
             demoAccounts={demoAccounts}
             switchingRole={switchingRole}
             onSwitchDemoRole={onSwitchDemoRole}
+            effectiveBranding={effectiveBranding}
             onJobUpdated={applyUpdatedDetail}
             onStartFollowUpBooking={onStartFollowUpBooking}
           />

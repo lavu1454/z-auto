@@ -10,12 +10,22 @@ import { HttpError } from './httpError.ts';
  */
 export class FirebaseIdentityVerifier implements ExternalIdentityVerifier {
   public readonly provider: AuthProviderKind = 'GOOGLE_PENDING_CONFIG';
-  public readonly configured = true;
+  public get configured(): boolean {
+    return adminAuth !== null;
+  }
 
   public async verifyIdToken(idToken: string): Promise<VerifiedExternalIdentity> {
     const clean = idToken.trim();
     if (!clean) {
       throw new HttpError(401, 'MISSING_ID_TOKEN', 'External identity token is required.');
+    }
+
+    if (!adminAuth) {
+      throw new HttpError(
+        503,
+        'AUTH_PROVIDER_NOT_CONFIGURED',
+        'Firebase production authentication is not configured in this environment.',
+      );
     }
 
     try {
