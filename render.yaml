@@ -4,34 +4,28 @@ services:
     runtime: node
     branch: main
     region: singapore
-    # Starter ($7/mo) supports persistent disks so JSON state, evidence files, and AI caches survive deploys.
-    # For heavy concurrent OCR + BGE-small workloads, upgrade to "standard" (2 GB RAM, 1 CPU).
-    plan: starter
+    # Free tier (512 MB RAM, 0.1 CPU): no persistent disk; state resets on sleep/redeploy.
+    # For durable data and heavier concurrent OCR + BGE workloads, upgrade to "starter" (+ disk) or "standard" (2 GB RAM).
+    plan: free
     buildCommand: npm ci --include=dev && npm run build && npm prune --omit=dev
     startCommand: npm start
     healthCheckPath: /api/health
     autoDeploy: true
-    disk:
-      name: zauto-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: NODE_VERSION
         value: 22.19.0
       - key: NODE_ENV
         value: production
+      - key: NODE_OPTIONS
+        value: --max-old-space-size=384
       - key: DATA_DIR
-        value: /var/data
+        value: /tmp/zauto-data
       - key: CACHE_DIR
-        value: /var/data/cache
-      # Demo sandbox defaults — set both to "false" and configure FIREBASE_PROJECT_ID / Cloud SQL before real customer production use.
+        value: /tmp/zauto-cache
+      # Demo sandbox defaults — set both to "false" and add persistent DB/storage/auth before real customer production use.
       - key: DEMO_MODE
         value: "true"
       - key: ALLOW_DEMO_IN_PROD
         value: "true"
       - key: DEMO_USER_PASSWORD
         generateValue: true
-      - key: APP_URL
-        sync: false
-      - key: FIREBASE_PROJECT_ID
-        sync: false
