@@ -15,11 +15,10 @@ Z Auto is a secure, multi-tenant LCNC (Low-Code/No-Code) automotive workshop man
 
 ## Key Dependencies
 
-- **Runtime:** Node.js `>=22.18.0`, npm (note: `bun.lock` is legacy/stale vs `package.json`; use `npm ci` with `package-lock.json`)
-- **Frontend:** `react` 19, `react-dom` 19, `tailwindcss`, `lucide-react`, `qrcode`
-- **Backend:** `express`, `zod`, `cookie-parser`, `multer`, `dotenv`, `tsx` (dev/tests; production `npm start` runs natively on Node 22.18+)
-- **Database Infrastructure:** `drizzle-orm`, `drizzle-kit`, `pg`
-- **OCR / AI / Auth:** `tesseract.js`, `@huggingface/transformers`, `@zxing/library`, `jimp`, `firebase`, `firebase-admin` (`@google/genai` is listed in `package.json` but not currently imported by runtime source)
+- **Runtime:** Node.js `>=22.18.0`, npm (`package-lock.json` lockfile v3; `postinstall` runs `scripts/prune-node-modules.mjs` to keep runtime packages lean)
+- **Frontend (bundled via Vite, `devDependencies`):** `react` 19, `react-dom` 19, `tailwindcss`, `lucide-react`
+- **Backend (runtime `dependencies`):** `express`, `zod`, `cookie-parser`, `multer`, `dotenv`, `qrcode`, `drizzle-orm`, `pg`
+- **OCR / AI / Auth:** `tesseract.js`, `@huggingface/transformers`, `@zxing/library`, `jimp`, `firebase-admin` (optional server ID-token verification)
 
 ## Local Installation & Startup
 

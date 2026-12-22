@@ -179,17 +179,29 @@ export default function App() {
       const urlJobTab = currentSearch?.get('tab') ?? null;
 
       try {
-        const me = await api.getMe();
-        setUser(me.user);
-        const resolved = urlJobId ? 'jobs' : (requestedRoute ?? 'dashboard');
-        setActiveRoute(resolved);
-        if (resolved === 'jobs' && urlJobId) {
-          const resolvedTab: JobTab = isValidJobTab(urlJobTab) ? urlJobTab : 'overview';
-          setSelectedJobId(urlJobId);
-          setSelectedJobTab(resolvedTab);
-          replacePath(buildJobsPath(urlJobId, resolvedTab));
+        const session = await api.getSession();
+        if (session.authenticated && session.user) {
+          setUser(session.user);
+          const resolved = urlJobId ? 'jobs' : (requestedRoute ?? 'dashboard');
+          setActiveRoute(resolved);
+          if (resolved === 'jobs' && urlJobId) {
+            const resolvedTab: JobTab = isValidJobTab(urlJobTab) ? urlJobTab : 'overview';
+            setSelectedJobId(urlJobId);
+            setSelectedJobTab(resolvedTab);
+            replacePath(buildJobsPath(urlJobId, resolvedTab));
+          } else {
+            replacePath(ROUTE_PATHS[resolved]);
+          }
         } else {
-          replacePath(ROUTE_PATHS[resolved]);
+          setUser(null);
+          if (urlJobId) {
+            setPostLoginRoute('jobs');
+            setSelectedJobId(urlJobId);
+            setSelectedJobTab(isValidJobTab(urlJobTab) ? urlJobTab : 'overview');
+          } else if (requestedRoute) {
+            setPostLoginRoute(requestedRoute);
+          }
+          replacePath('/login');
         }
       } catch {
         setUser(null);

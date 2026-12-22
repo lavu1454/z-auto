@@ -143,6 +143,7 @@ import type {
   InventoryReservation,
   Invoice,
   JobCard,
+  PublicUser,
   QcEvidenceResultSummary,
   QcReview,
   ReleaseBlocker,
@@ -173,6 +174,7 @@ import { ScopedWorkshopRepository } from './repository.ts';
 import {
   assertBranchInCompany,
   assertCompanyOwnership,
+  assertNoForgedTenantContext,
   assertPlatformAdmin,
   assertProductionDemoModeGuard,
   assertQcIndependence,
@@ -804,6 +806,123 @@ export async function createApiServer(overrides?: {
       });
     } catch (err) {
       next(err);
+    }
+  });
+
+  // GET /api/auth/session (read-only boot probe: 200 { authenticated: false } when logged out; rejects forged tenant context)
+  app.get('/api/auth/session', (req: AuthenticatedRequest, res: Response) => {
+    const authStatus = getAuthProviderStatus(config);
+    const hasForgedTenantInput = Boolean(
+      (req.get('x-company-id') ?? '').trim() ||
+        (req.get('x-tenant-id') ?? '').trim() ||
+        (typeof req.query?.companyId === 'string' && req.query.companyId.trim()) ||
+        (typeof req.query?.tenantId === 'string' && req.query.tenantId.trim()),
+    );
+
+    const token = extractSessionToken(req);
+    if (!token) {
+      if (hasForgedTenantInput) {
+        res.status(403).json({
+          code: 'FORBIDDEN_TENANT_MISMATCH',
+          message: 'Client-supplied company context is not permitted without an authenticated session.',
+          details: null,
+        });
+        return;
+      }
+      res.json({
+        authenticated: false,
+        user: null,
+        branches: [],
+        memberships: [],
+        authStatus,
+      });
+      return;
+    }
+
+    const session = sessions.getSession(token);
+    if (!session) {
+      if (hasForgedTenantInput) {
+        res.status(403).json({
+          code: 'FORBIDDEN_TENANT_MISMATCH',
+          message: 'Client-supplied company context does not match any active session.',
+          details: null,
+        });
+        return;
+      }
+      res.json({
+        authenticated: false,
+        user: null,
+        branches: [],
+        memberships: [],
+        authStatus,
+      });
+      return;
+    }
+
+    const snap = store.getSnapshot();
+    const rawUser = snap.users.find((u) => u.id === session.userId && u.active);
+    if (!rawUser) {
+      if (hasForgedTenantInput) {
+        res.status(403).json({
+          code: 'FORBIDDEN_TENANT_MISMATCH',
+          message: 'Client-supplied company context does not match any active session.',
+          details: null,
+        });
+        return;
+      }
+      res.json({
+        authenticated: false,
+        user: null,
+        branches: [],
+        memberships: [],
+        authStatus,
+      });
+      return;
+    }
+
+    const publicUser = toPublicUser(rawUser);
+    try {
+      const tenantContext = resolveTenantContext(publicUser, snap, config, {
+        activeCompanyId: session.activeCompanyId,
+        membershipId: session.membershipId,
+        membershipVersion: session.membershipVersion,
+        revokedAt: session.revokedAt,
+      });
+      assertNoForgedTenantContext(req, tenantContext);
+      const companyRec = (snap.companies ?? []).find((c) => c.id === tenantContext.companyId);
+      const scopedUser: PublicUser = {
+        ...publicUser,
+        role: tenantContext.role,
+        roles: [...tenantContext.roles],
+        allowedBranchIds: [...tenantContext.allowedBranchIds],
+        tenantId: tenantContext.companyId,
+        ...(companyRec ? { companyName: companyRec.name } : {}),
+        membershipVersion: tenantContext.membershipVersion,
+      };
+      const repo = new ScopedWorkshopRepository(snap, tenantContext);
+      res.json({
+        authenticated: true,
+        user: scopedUser,
+        branches: repo.getBranches(),
+        memberships: listUserCompanySummaries(publicUser, snap),
+        authStatus,
+      });
+    } catch (err) {
+      if (err instanceof HttpError && err.code === 'FORBIDDEN_TENANT_MISMATCH') {
+        res.status(err.status).json({
+          code: err.code,
+          message: err.message,
+          details: err.details,
+        });
+        return;
+      }
+      res.json({
+        authenticated: false,
+        user: null,
+        branches: [],
+        memberships: [],
+        authStatus,
+      });
     }
   });
 

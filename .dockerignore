@@ -1,0 +1,17 @@
+node_modules
+.git
+.cache
+data
+backups
+dist
+.env
+.env.*
+!.env.example
+firebase-applet-config.json
+*.log
+*.docx
+*.pdf
+tmp
+temp
+.vscode
+.idea

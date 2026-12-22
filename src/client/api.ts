@@ -197,6 +197,14 @@ async function verifySessionPersistence(issuedToken?: string): Promise<void> {
 export const api = {
   getHealth: () => requestJson<HealthResponse>('/api/health'),
   getDemoAccounts: () => requestJson<DemoAccountsResponse>('/api/auth/demo-accounts'),
+  getSession: () =>
+    requestJson<{
+      authenticated: boolean;
+      user: PublicUser | null;
+      branches: Branch[];
+      memberships: UserCompanySummary[];
+      authStatus: AuthProviderStatus;
+    }>('/api/auth/session'),
   getMe: () => requestJson<{ user: PublicUser; branches: Branch[] }>('/api/auth/me'),
   login: async (username: string, password: string) => {
     memorySessionToken = null;
